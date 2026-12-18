@@ -253,10 +253,14 @@ async function transcribe(f) {
   let e = 0; for (let i = 0; i < n; i += 50) e += mono[i] * mono[i];
   if (Math.sqrt(e / (n / 50)) < 0.0005) throw { code: 'silent' };
   const buf = { length: src.duration > 600 ? n + 1 : n };
-  const parts = Math.ceil(n / (R * 60)); let text = '';
+  /* نقسم دقائق، وندمج آخر جزء قصير مع اللي قبله (الأجزاء القصيرة جدًا غالبًا صمت) */
+  const bounds = []; for (let i = 0; i < n; i += R * 60) bounds.push([i, Math.min(n, i + R * 60)]);
+  if (bounds.length > 1 && bounds.at(-1)[1] - bounds.at(-1)[0] < R * 8) { bounds.at(-2)[1] = bounds.pop()[1]; }
+  const parts = bounds.length; let text = '', anyErr = null;
   for (let k = 0; k < parts; k++) {
     $('#busyT').textContent = `أدرى تفرّغ صوت المقطع… ${k + 1} من ${parts}`;
-    const fd = new FormData(); fd.append('audio', wav(mono.subarray(k * R * 60, Math.min(n, (k + 1) * R * 60)), R), 'part.wav');
+    const seg = mono.subarray(bounds[k][0], bounds[k][1]); let se = 0; for (let i = 0; i < seg.length; i += 50) se += seg[i] * seg[i]; if (Math.sqrt(se / (seg.length / 50)) < 0.002) continue;
+    const fd = new FormData(); fd.append('audio', wav(seg, R), 'part.wav');
     let t = '', lastErr = null;
     for (let tryN = 0; tryN < 3; tryN++) {
       if (tryN) { $('#busyT').textContent = `نعيد محاولة تفريغ الجزء ${k + 1}…`; await new Promise(z => setTimeout(z, 1500 * tryN)); }
@@ -268,10 +272,10 @@ async function transcribe(f) {
       if (t.includes('\u0000ERR')) { lastErr = { code: t.includes('429') ? 'rate_limited' : 'stt', detail: t.split('ERR')[1] }; t = ''; continue; }
       lastErr = null; break;
     }
-    if (lastErr && k === 0) throw lastErr;
+    if (lastErr) { if (lastErr.code === 'rate_limited' || lastErr.code === 'offline') throw lastErr; anyErr = lastErr; }
     text += ' ' + t.trim();
   }
-  return { text: text.trim(), cut: buf.length > n };
+  return { text: text.trim(), cut: buf.length > n, err: anyErr };
 }
 file.addEventListener('change', () => takeFile(file.files[0]));
 ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
@@ -337,8 +341,8 @@ $('#f1').addEventListener('submit', async e => {
   else if (tab === 'pTxt') { const v = $('#txt').value.trim(); if (v.length < 40) { $('#err1').textContent = 'الصق نص المحتوى (40 حرف على الأقل).'; return; } source = { title: 'محتواك', text: v, url: '' }; }
   else if (mediaFile && !inClaude) {
     busy(true, 'أدرى تفرّغ صوت المقطع…');
-    try { const t = await transcribe(mediaFile); if (t.text.length < 40) throw { code: 'empty' }; source = { title: mediaFile.name.replace(/\.[^.]+$/, ''), text: t.text, url: '' }; if (t.cut) toast('فحصنا أول 10 دقائق من المقطع'); }
-    catch (er) { busy(false); if (er.code !== 'no_stt') document.querySelector('.tabs2 [data-p="pTxt"]').click(); $('#err1').textContent = er.code === 'decode' ? 'ما قدرنا نقرأ صوت هذا الملف. جرّب ملف mp4 أو m4a.' : er.code === 'empty' || er.code === 'silent' ? 'ما قدرنا نطلّع كلامًا من صوت المقطع (' + er.code + '). جرّب من Chrome، أو الصق نص المقطع في «الصق النص».' : er.code === 'stt' ? 'تعذّر تفريغ الصوت (' + (er.detail || '') + '). جرّب مرة ثانية أو الصق نص المقطع.' : er.code === 'no_stt' ? 'تفريغ الفيديو غير مفعّل في هذه النسخة من الموقع.' : errMsg(er); return; }
+    try { const t = await transcribe(mediaFile); if (t.text.length < 40) throw { code: 'empty', detail: t.err ? (t.err.detail || t.err.code) : '' }; source = { title: mediaFile.name.replace(/\.[^.]+$/, ''), text: t.text, url: '' }; if (t.cut) toast('فحصنا أول 10 دقائق من المقطع'); }
+    catch (er) { busy(false); if (er.code !== 'no_stt') document.querySelector('.tabs2 [data-p="pTxt"]').click(); $('#err1').textContent = er.code === 'decode' ? 'ما قدرنا نقرأ صوت هذا الملف. جرّب ملف mp4 أو m4a.' : er.code === 'empty' || er.code === 'silent' ? 'ما قدرنا نطلّع كلامًا من صوت المقطع (' + er.code + (er.detail ? ': ' + er.detail : '') + '). الصق نص المقطع في «الصق النص».' : er.code === 'stt' ? 'تعذّر تفريغ الصوت (' + (er.detail || '') + '). جرّب مرة ثانية أو الصق نص المقطع.' : er.code === 'no_stt' ? 'تفريغ الفيديو غير مفعّل في هذه النسخة من الموقع.' : errMsg(er); return; }
   }
   else if (mediaFile) { $('#err1').textContent = 'رفع الفيديو يشتغل في نسخة الموقع المنشورة. هنا الصق نص المقطع.'; return; }
   else { if (fileText.length < 40) { $('#err1').textContent = 'ارفع فيديو أو ملف نص المقطع.'; return; } source = { title: $('#dropT').textContent, text: fileText, url: '' }; }
