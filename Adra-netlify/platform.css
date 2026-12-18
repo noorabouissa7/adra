@@ -1,0 +1,55 @@
+/* منصة أدرى — طابع هادئ: هوية أدرى + لمسة نجدية */
+@font-face{font-family:'AdraZain';src:url(assets/fonts/zain-var.ttf) format('truetype');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#EFEEE7;--card:#FAFAF6;--line:#D9D8CF;--ink:#0A0A09;--soft:#5E5E57;--olive:#839502;--olive2:#5E6B00;--lime:#DFF15D;--sand:#E6E0CC;--z:'AdraZain','Zain',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+--najdi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 14 L7 2 L14 14 Z' fill='%23839502'/%3E%3Cpath d='M14 14 L21 6 L28 14 Z' fill='%230A0A09'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 'Tajawal',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+.z{font-family:var(--z);font-weight:800;line-height:1.38}
+.hl{background:var(--lime);padding:0 .16em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--olive2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.band{height:14px;background:var(--najdi) repeat-x;background-size:28px 14px;opacity:.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:12px;border:0;background:var(--ink);color:var(--lime);font-weight:800;font-size:16px;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true],.chip.on{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.input{width:100%;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 16px;font-size:16px}
+.input:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 4px rgba(223,241,93,.5)}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.icon{width:56px;height:56px;border-radius:14px;object-fit:cover;background:var(--ink);flex:none}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* الشريط العلوي */
+.top{position:sticky;top:0;z-index:50;background:rgba(239,238,231,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.top .logo{font-size:36px}
+.top nav{display:flex;gap:6px}
+.top nav a{padding:10px 14px;font-weight:700;color:var(--soft);-webkit-tap-highlight-color:transparent}
+.top nav a:focus:not(:focus-visible){outline:none}
+.top nav a{transition:color .3s}
+.top nav a[aria-current=page]{color:var(--olive)}
+.top nav a:hover{color:var(--ink)}
+@media(max-width:820px){.top nav{display:none}}
+
+/* بطاقة أدرى */
+.adra{padding:28px}
+.adra .ring{--p:68;--c:#E2A80F;width:104px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#E5E4DC 0);display:grid;place-items:center;flex:none}
+.adra .ring b{width:78%;aspect-ratio:1;border-radius:50%;background:var(--card);display:grid;place-items:center;font-family:var(--z);font-size:30px}
+.adra .bars{display:grid;gap:12px;margin-top:22px}
+.adra .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15px}
+.adra .bar i{grid-column:1/-1;height:6px;border-radius:6px;background:#E5E4DC;position:relative;overflow:hidden}
+.adra .bar i::after{content:"";position:absolute;inset:0 0 0 auto;width:var(--w);background:var(--c);border-radius:6px}
+
+/* التذييل */
+.foot{margin-top:100px;background:var(--ink);color:#B5B5AE}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-block:34px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
