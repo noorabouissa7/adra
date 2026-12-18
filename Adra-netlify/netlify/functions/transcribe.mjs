@@ -26,8 +26,10 @@ async function gemini(audio, key) {
   return t;
 }
 export default async req => {
-  if (req.method !== 'POST') return J({ error: 'method' }, 405);
   const Q = process.env.GROQ_API_KEY, G = process.env.GEMINI_API_KEY;
+  // فحص سريع: افتح /api/transcribe في المتصفح لتعرف النسخة والمفاتيح الموجودة
+  if (req.method === 'GET') return J({ adra: 'transcribe v3', groq_key: !!Q, gemini_key: !!G }, 200);
+  if (req.method !== 'POST') return J({ error: 'method' }, 405);
   if (!Q && !G) return J({ error: 'no_key' }, 501);
   let audio; try { audio = (await req.formData()).get('audio'); } catch { return J({ error: 'bad_request' }, 400); }
   if (!audio || audio.size > 5_500_000) return J({ error: 'bad_request' }, 400);
