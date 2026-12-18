@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>افحص محتواك — أدرى</title>
+<title>فحص أدرى — أدرى</title>
 <meta name="claude:search" content="مسار فحص المحتوى في منصة أدرى بثلاث خطوات: رفع الفيديو أو الصور أو المنشورات، ثم مراجعة الجمل التاريخية المستخرجة، ثم بطاقة أدرى وتقرير المراجعة التاريخية قبل النشر مع ملاحظات وصياغات مقترحة. تصميم هادئ يركز على الخطوات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Zain:wght@300;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -15,11 +15,12 @@
   <div class="wrap">
     <a href="index.html" class="logo z" style="line-height:1">أدرى</a>
     <nav aria-label="المنصة">
-      <a href="platform.html#explore">اكتشف</a>
-      <a href="verify.html">تحقّق من المحتوى</a>
-      <a href="check.html" aria-current="page">افحص محتواك</a>
+      <a href="platform.html#explore">اكسبلور أدرى</a>
+      <a href="verify.html">رمز أدرى</a>
+      <a href="check.html" aria-current="page">فحص أدرى</a>
     </nav>
-    <a class="btn ghost" href="platform.html">المنصة</a>
+    <div style="display:flex;gap:10px;align-items:center"><button type="button" data-proj></button>
+    <a class="btn ghost" href="platform.html">المنصة</a></div>
   </div>
 </header>
 
@@ -89,7 +90,7 @@ textarea.input{padding:14px 16px;min-height:200px;resize:vertical;line-height:1.
 
 <div class="wrap">
   <div class="head">
-    <h1 class="z">افحص محتواك</h1>
+    <h1 class="z">فحص أدرى</h1>
     <ol class="stepper" id="stepper" style="padding:0;margin-top:22px"><li data-s="1"><b>1</b>ارفع المحتوى</li><li data-s="2"><b>2</b>راجع النص</li><li data-s="3"><b>3</b>بطاقة أدرى</li></ol>
   </div>
 
@@ -181,6 +182,13 @@ textarea.input{padding:14px 16px;min-height:200px;resize:vertical;line-height:1.
 
 <div class="busy" id="busy" role="status" aria-live="polite"><div><div class="frame"><img src="assets/mic.jpg" alt=""><span></span></div><p class="z" style="font-size:30px;margin-top:22px;color:var(--lime)" id="busyQ">صدق السالفة؟</p><p id="busyT" style="color:#B5B5AE;margin-top:6px"></p></div></div>
 <div class="toast" id="toast" role="status"></div>
+<dialog id="objD" style="max-width:520px;width:calc(100% - 32px)">
+  <form method="dialog" id="objF"><p class="z" style="font-size:26px">اعتراض على الملاحظة</p>
+  <p style="color:var(--soft);margin:6px 0 12px" id="objQ"></p>
+  <label for="objT" class="tag" style="display:block;text-align:start">سبب الاعتراض أو المصدر الذي اعتمدت عليه</label>
+  <textarea class="input" id="objT" rows="4" style="margin-top:6px;padding:12px;min-height:110px" required></textarea>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" type="submit" value="send">إرسال الاعتراض</button><button class="btn ghost" type="button" data-ox>إلغاء</button></div></form>
+</dialog>
 <dialog id="dlg">
   <img src="assets/check.png" alt="" style="width:80px;height:80px;border-radius:18px;object-fit:cover;background:#0A0A09">
   <div id="dlgForm"><p class="z" style="font-size:26px;margin:14px 0 6px">أصدر رمز أدرى</p>
@@ -236,17 +244,32 @@ function wav(f32, rate) {
 }
 async function transcribe(f) {
   const R = 16000, ab = await f.arrayBuffer();
-  let buf; try { buf = await new OfflineAudioContext(1, R, R).decodeAudioData(ab); } catch (e) { throw { code: 'decode' }; }
-  const n = Math.min(buf.length, R * 600), ch = [...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i)), mono = new Float32Array(n);
-  for (let i = 0; i < n; i++) { let a = 0; for (const c of ch) a += c[i]; mono[i] = a / ch.length; }
+  // نفك الصوت بجودته الأصلية ثم نعيد تشكيله إلى 16 كيلوهرتز أحادي (يعمل في Safari وChrome)
+  let src; const AC = window.AudioContext || window.webkitAudioContext;
+  try { const ac = new AC(); src = await new Promise((ok, no) => { const p = ac.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); }); ac.close && ac.close(); } catch (e) { throw { code: 'decode' }; }
+  const dur = Math.min(src.duration, 600), n = Math.ceil(dur * R);
+  const off = new OfflineAudioContext(1, n, R), node = off.createBufferSource(); node.buffer = src; node.connect(off.destination); node.start(0);
+  const mono = (await off.startRendering()).getChannelData(0);
+  let e = 0; for (let i = 0; i < n; i += 50) e += mono[i] * mono[i];
+  if (Math.sqrt(e / (n / 50)) < 0.0005) throw { code: 'silent' };
+  const buf = { length: src.duration > 600 ? n + 1 : n };
   const parts = Math.ceil(n / (R * 60)); let text = '';
   for (let k = 0; k < parts; k++) {
     $('#busyT').textContent = `أدرى تفرّغ صوت المقطع… ${k + 1} من ${parts}`;
     const fd = new FormData(); fd.append('audio', wav(mono.subarray(k * R * 60, Math.min(n, (k + 1) * R * 60)), R), 'part.wav');
-    const r = await fetch('api/transcribe', { method: 'POST', body: fd }).catch(() => null);
-    if (!r) throw { code: 'offline' }; if (r.status === 429) throw { code: 'rate_limited' };
-    if (!r.ok) throw { code: [404, 405, 501].includes(r.status) ? 'no_stt' : 'server' };
-    const t = await r.text(); if (t.includes('\u0000ERR')) throw { code: t.includes('429') ? 'rate_limited' : 'server' }; text += ' ' + t.trim();
+    let t = '', lastErr = null;
+    for (let tryN = 0; tryN < 3; tryN++) {
+      if (tryN) { $('#busyT').textContent = `نعيد محاولة تفريغ الجزء ${k + 1}…`; await new Promise(z => setTimeout(z, 1500 * tryN)); }
+      const r = await fetch('api/transcribe', { method: 'POST', body: fd }).catch(() => null);
+      if (!r) { lastErr = { code: 'offline' }; continue; }
+      if ([404, 405, 501].includes(r.status)) throw { code: 'no_stt' };
+      if (!r.ok) { lastErr = { code: r.status === 429 ? 'rate_limited' : 'server' }; continue; }
+      t = await r.text();
+      if (t.includes('\u0000ERR')) { lastErr = { code: t.includes('429') ? 'rate_limited' : 'stt', detail: t.split('ERR')[1] }; t = ''; continue; }
+      lastErr = null; break;
+    }
+    if (lastErr && k === 0) throw lastErr;
+    text += ' ' + t.trim();
   }
   return { text: text.trim(), cut: buf.length > n };
 }
@@ -315,7 +338,7 @@ $('#f1').addEventListener('submit', async e => {
   else if (mediaFile && !inClaude) {
     busy(true, 'أدرى تفرّغ صوت المقطع…');
     try { const t = await transcribe(mediaFile); if (t.text.length < 40) throw { code: 'empty' }; source = { title: mediaFile.name.replace(/\.[^.]+$/, ''), text: t.text, url: '' }; if (t.cut) toast('فحصنا أول 10 دقائق من المقطع'); }
-    catch (er) { busy(false); $('#err1').textContent = er.code === 'decode' ? 'ما قدرنا نقرأ صوت هذا الملف. جرّب ملف mp4 أو m4a.' : er.code === 'empty' ? 'ما لقينا كلامًا واضحًا في المقطع.' : er.code === 'no_stt' ? 'تفريغ الفيديو غير مفعّل في هذه النسخة من الموقع.' : errMsg(er); return; }
+    catch (er) { busy(false); if (er.code !== 'no_stt') document.querySelector('.tabs2 [data-p="pTxt"]').click(); $('#err1').textContent = er.code === 'decode' ? 'ما قدرنا نقرأ صوت هذا الملف. جرّب ملف mp4 أو m4a.' : er.code === 'empty' || er.code === 'silent' ? 'ما قدرنا نطلّع كلامًا من صوت المقطع (' + er.code + '). جرّب من Chrome، أو الصق نص المقطع في «الصق النص».' : er.code === 'stt' ? 'تعذّر تفريغ الصوت (' + (er.detail || '') + '). جرّب مرة ثانية أو الصق نص المقطع.' : er.code === 'no_stt' ? 'تفريغ الفيديو غير مفعّل في هذه النسخة من الموقع.' : errMsg(er); return; }
   }
   else if (mediaFile) { $('#err1').textContent = 'رفع الفيديو يشتغل في نسخة الموقع المنشورة. هنا الصق نص المقطع.'; return; }
   else { if (fileText.length < 40) { $('#err1').textContent = 'ارفع فيديو أو ملف نص المقطع.'; return; } source = { title: $('#dropT').textContent, text: fileText, url: '' }; }
@@ -382,7 +405,7 @@ function renderReport() {
   const bookRef = n => (n.books || []).map(id => (r.passages || []).find(p => p.id === id)).filter(Boolean).map(p => ({ name: p.book + ' (ص' + p.page + ' من نسخة PDF)', url: '' }));
   const used = new Map();
   $('#notes').innerHTML = notes.length ? notes.map((n, i) => { const S = ST[n.status] || ST.needs_source; const rf = (n.refs || []).map(k => refName(n.topic_id, k)).filter(Boolean).concat(bookRef(n)); rf.forEach(x => used.set(x.url || x.name, x));
-    return `<article class="card note" data-f="${esc(n.status)}" style="--c:${S.c}"><span class="k">${S.k}</span><span style="color:var(--soft);margin-inline-start:10px">نوع الملاحظة: ${esc(n.note_type)}</span><h4>النص الوارد في المحتوى</h4><blockquote>«${esc(n.text)}»</blockquote><h4>توجيه أدرى</h4><p>${esc(n.guidance)}</p>${n.suggestion ? `<div class="sug"><h4 style="margin:0 0 4px">الصياغة المقترحة عند توفر سند لها</h4><p id="sg${i}" style="font-weight:800">«${esc(n.suggestion)}»</p><button class="btn ghost" type="button" data-copy="sg${i}" style="margin-top:10px;min-height:40px">نسخ الصياغة المقترحة</button></div>` : ''}${rf.length ? `<p class="refs">المرجع: ${rf.map(x => /^https:\/\//.test(x.url) ? `<a href="${esc(x.url)}">${esc(x.name)}</a>` : esc(x.name)).join(' · ')}</p>` : ''}</article>`; }).join('') : '<p class="card" style="padding:22px;margin-top:16px">ما فيه ملاحظات على الجمل المختارة.</p>';
+    return `<article class="card note" data-f="${esc(n.status)}" style="--c:${S.c}"><span class="k">${S.k}</span><span style="color:var(--soft);margin-inline-start:10px">نوع الملاحظة: ${esc(n.note_type)}</span><h4>النص الوارد في المحتوى</h4><blockquote>«${esc(n.text)}»</blockquote><h4>توجيه أدرى</h4><p>${esc(n.guidance)}</p>${n.suggestion ? `<div class="sug"><h4 style="margin:0 0 4px">الصياغة المقترحة عند توفر سند لها</h4><p id="sg${i}" style="font-weight:800">«${esc(n.suggestion)}»</p><button class="btn ghost" type="button" data-copy="sg${i}" style="margin-top:10px;min-height:40px">نسخ الصياغة المقترحة</button></div>` : ''}<button class="btn ghost" type="button" data-obj="${i}" style="margin-top:12px;min-height:38px;font-size:14px">اعتراض على الملاحظة</button>${rf.length ? `<p class="refs">المرجع: ${rf.map(x => /^https:\/\//.test(x.url) ? `<a href="${esc(x.url)}">${esc(x.name)}</a>` : esc(x.name)).join(' · ')}</p>` : ''}</article>`; }).join('') : '<p class="card" style="padding:22px;margin-top:16px">ما فيه ملاحظات على الجمل المختارة.</p>';
   it.filter(x => x.status === 'supported').forEach(n => (n.refs || []).map(k => refName(n.topic_id, k)).filter(Boolean).concat(bookRef(n)).forEach(x => used.set(x.url || x.name, x)));
   $('#refs').innerHTML = used.size ? [...used.values()].map(x => `<li>${/^https:\/\//.test(x.url) ? `<a href="${esc(x.url)}" style="text-decoration:underline">${esc(x.name)}</a>` : esc(x.name)}</li>`).join('') : '<li style="color:var(--soft)">لا توجد مراجع مطابقة.</li>';
 }
@@ -402,8 +425,21 @@ $('#mk').addEventListener('click', async () => {
   catch (er) { try { localStorage.setItem('adra-code-' + c, JSON.stringify(doc)); } catch (e2) {} }
   $('#code').textContent = c; $('#toVerify').href = 'verify.html#' + c; $('#dlgForm').hidden = true; $('#dlgDone').hidden = false;
 });
+/* ---------- المساءلة والتصحيح: اعتراض على ملاحظة ---------- */
+const objD = $('#objD'); let objN = null;
+$('#notes').addEventListener('click', e => { const b = e.target.closest('[data-obj]'); if (!b) return; objN = report.items.filter(x => x.status !== 'supported')[+b.dataset.obj]; $('#objQ').textContent = '«' + objN.text + '»'; $('#objT').value = ''; objD.showModal(); });
+$('[data-ox]').addEventListener('click', () => objD.close());
+$('#objF').addEventListener('submit', async e => {
+  const t = $('#objT').value.trim(); if (!t) return;
+  const rec = { text: objN.text, status: objN.status, guidance: objN.guidance, reason: t.slice(0, 2000), title: report.title, at: new Date().toISOString() };
+  const id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  try { const db = window.claude?.use ? await claude.use('db') : null; if (db) await db.doc('objections/' + id).set(rec); else throw 0; }
+  catch (er) { try { const k = 'adra-objections'; const a = JSON.parse(localStorage.getItem(k) || '[]'); a.push(rec); localStorage.setItem(k, JSON.stringify(a)); } catch (e2) {} }
+  toast('وصل اعتراضك، وبتتم مراجعته');
+});
 go(1);
 }
 </script>
+<script src="menu.js"></script>
 </body>
 </html>
