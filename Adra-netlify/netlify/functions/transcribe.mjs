@@ -14,16 +14,20 @@ async function groq(audio, key) {
 }
 async function gemini(audio, key) {
   const b64 = Buffer.from(await audio.arrayBuffer()).toString('base64');
-  const model = process.env.ADRA_GEMINI_STT_MODEL || process.env.ADRA_GEMINI_MODEL || 'gemini-3.5-flash';
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'هذا مقطع صوتي باللغة العربية (قد يكون باللهجة السعودية). اكتب الكلام المنطوق فيه حرفيًا كما قيل، بدون تلخيص أو تعليق أو ترجمة. أعد النص فقط.' }, { inlineData: { mimeType: 'audio/wav', data: b64 } }] }], generationConfig: { temperature: 0, maxOutputTokens: 4096 } })
-  });
-  if (!r.ok) throw 'gemini ' + r.status + ' ' + (await r.text()).slice(0, 120);
-  const d = await r.json();
-  const t = (d.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
-  if (!t) throw 'gemini empty ' + (d.candidates?.[0]?.finishReason || d.promptFeedback?.blockReason || 'NO_TEXT');
-  return t;
+  const models = [process.env.ADRA_GEMINI_STT_MODEL || process.env.ADRA_GEMINI_MODEL || 'gemini-3.5-flash', 'gemini-2.5-flash'];
+  let last = '';
+  for (const model of [...new Set(models)]) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'هذا مقطع صوتي باللغة العربية (قد يكون باللهجة السعودية). اكتب الكلام المنطوق فيه حرفيًا كما قيل، بدون تلخيص أو تعليق أو ترجمة. أعد النص فقط.' }, { inlineData: { mimeType: 'audio/wav', data: b64 } }] }], generationConfig: { temperature: 0, maxOutputTokens: 4096 } })
+    });
+    if (!r.ok) { last = 'gemini ' + model + ' ' + r.status + ' ' + (await r.text()).slice(0, 100); if ([429, 500, 503, 404].includes(r.status)) continue; throw last; }
+    const d = await r.json();
+    const t = (d.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
+    if (t) return t;
+    last = 'gemini ' + model + ' empty ' + (d.candidates?.[0]?.finishReason || d.promptFeedback?.blockReason || 'NO_TEXT');
+  }
+  throw last;
 }
 export default async req => {
   const Q = process.env.GROQ_API_KEY, G = process.env.GEMINI_API_KEY;

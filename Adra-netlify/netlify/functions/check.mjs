@@ -17,11 +17,13 @@ export default async req => {
   const prompt = P[task](args), G = process.env.GEMINI_API_KEY, A = process.env.ANTHROPIC_API_KEY;
   let up;
   if (G) {
-    const model = process.env.ADRA_GEMINI_MODEL || 'gemini-3.5-flash';
-    up = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
-      method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': G },
-      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 16000, temperature: 0.2 } })
-    });
+    for (const model of [...new Set([process.env.ADRA_GEMINI_MODEL || 'gemini-3.5-flash', 'gemini-2.5-flash'])]) {
+      up = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': G },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 16000, temperature: 0.2 } })
+      });
+      if (![429, 500, 503, 404].includes(up.status)) break;
+    }
   } else if (A) {
     const model = P.tier[task] === 'quick' ? (process.env.ADRA_MODEL_QUICK || 'claude-haiku-5-5') : (process.env.ADRA_MODEL || 'claude-sonnet-5-5');
     up = await fetch('https://api.anthropic.com/v1/messages', {
