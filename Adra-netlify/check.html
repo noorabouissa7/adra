@@ -318,7 +318,10 @@ const brief = t => ({ id: t.id, title: t.title, axis: t.axis, facts: (t.facts ||
 let samp = null; const sampP = (window.claude?.use ? claude.use('sample') : Promise.resolve(null)).then(s => samp = s).catch(() => null);
 function busy(on, t) { const b = $('#busy'); b.classList.toggle('on', on); $('#busyT').textContent = t || ''; clearInterval(busy.it); if (on) { let k = 0; busy.it = setInterval(() => $('#busyQ').textContent = QS[k++ % 6], 900); } }
 const inClaude = !!(window.claude && window.claude.use);
-async function askJSON(task, args) {
+async function askJSON(task, args, again = true) {
+  try { return await askJSON1(task, args); } catch (e) { if (again && (e.code === 'bad' || e.code === 'server')) { await new Promise(z => setTimeout(z, 1500)); return askJSON1(task, args); } throw e; }
+}
+async function askJSON1(task, args) {
   const parse = t => { const m = String(t).match(/\{[\s\S]*\}/); if (!m) throw { message: 'bad' }; return JSON.parse(m[0]); };
   if (inClaude) {
     await sampP; if (!samp) throw { code: 'not_granted' };
@@ -328,10 +331,11 @@ async function askJSON(task, args) {
   const r = await fetch('api/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ task, args }) }).catch(() => null);
   if (!r) throw { code: 'offline' };
   if (r.status === 429) throw { code: 'rate_limited' };
-  if (!r.ok) throw { code: [404, 405, 501].includes(r.status) ? 'no_server' : 'server' };
-  return parse(await r.text());
+  if (!r.ok) { let d = ''; try { const j = await r.json(); d = (j.status ? j.status + ' ' : '') + (j.error || '') + ' ' + (j.detail || ''); } catch (e) { d = 'HTTP ' + r.status; } throw { code: [404, 405, 501].includes(r.status) ? 'no_server' : 'server', detail: d.slice(0, 220) }; }
+  const txt = await r.text();
+  try { return parse(txt); } catch (e) { throw { code: 'bad', detail: txt.trim() ? 'رد غير مكتمل: ' + txt.trim().slice(0, 120) : 'رد فاضي من الذكاء الاصطناعي' }; }
 }
-const errMsg = e => e && (e.code === 'no_server' || e.code === 'offline') ? 'الفحص بالذكاء الاصطناعي غير مفعّل في هذه النسخة من الموقع.' : e && e.code === 'not_granted' ? 'الفحص بالذكاء الاصطناعي يحتاج موافقتك. افتح الصفحة في Claude ووافق على الطلب.' : e && e.code === 'rate_limited' ? 'وصلت حد الطلبات مؤقتًا. انتظر دقيقة وجرب مرة ثانية.' : 'ما قدرنا نكمل الفحص. جرّب مرة ثانية.';
+const errMsg = e => e && (e.code === 'no_server' || e.code === 'offline') ? 'الفحص بالذكاء الاصطناعي غير مفعّل في هذه النسخة من الموقع.' : e && e.code === 'not_granted' ? 'الفحص بالذكاء الاصطناعي يحتاج موافقتك. افتح الصفحة في Claude ووافق على الطلب.' : e && e.code === 'rate_limited' ? 'وصلت حد الطلبات مؤقتًا. انتظر دقيقة وجرب مرة ثانية.' : 'ما قدرنا نكمل الفحص' + (e && e.detail ? ' (' + e.detail + ')' : '') + '. جرّب مرة ثانية.';
 
 /* الخطوة 1 → 2: استخراج الجمل التاريخية */
 $('#f1').addEventListener('submit', async e => {
