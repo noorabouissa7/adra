@@ -15,11 +15,12 @@
   <div class="wrap">
     <a href="index.html" class="logo z" style="line-height:1">أدرى</a>
     <nav aria-label="المنصة">
-      <a href="platform.html#explore" aria-current="page">اكتشف</a>
-      <a href="verify.html">تحقّق من المحتوى</a>
-      <a href="check.html">افحص محتواك</a>
+      <a href="platform.html#explore" aria-current="page">اكسبلور أدرى</a>
+      <a href="verify.html">رمز أدرى</a>
+      <a href="check.html">فحص أدرى</a>
     </nav>
-    <a class="btn" href="check.html">افحص محتواك</a>
+    <div style="display:flex;gap:10px;align-items:center"><button type="button" data-proj></button>
+    <a class="btn" href="check.html">فحص أدرى</a></div>
   </div>
 </header>
 
@@ -57,7 +58,7 @@ aside .sticky{position:sticky;top:100px;display:grid;gap:18px}
 <section class="hero" aria-labelledby="tH">
   <img src="assets/woman.jpg" alt="لوحة لامرأة بلباس تقليدي (صورة تعبيرية)">
   <div class="in"><div class="wrap">
-    <p class="crumb"><a href="platform.html#explore">اكتشف</a><span aria-hidden="true">‹</span><span>القادة والشخصيات العسكرية</span></p>
+    <p class="crumb"><a href="platform.html#explore">اكسبلور أدرى</a><span aria-hidden="true">‹</span><span>القادة والشخصيات العسكرية</span></p>
     <p class="tag" style="color:var(--lime);margin-top:14px">1228هـ</p>
     <h1 class="z" id="tH">غالية البقمية</h1>
     <p style="font-size:13px;color:#B5B5AE;margin-top:6px">صورة تعبيرية</p><div class="stats"><span>5 معلومات موثقة</span><span>مصدران</span><span>4 نقاط تختلف فيها المصادر</span></div>
@@ -132,5 +133,6 @@ const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 }
 </script>
+<script src="menu.js"></script>
 </body>
 </html>

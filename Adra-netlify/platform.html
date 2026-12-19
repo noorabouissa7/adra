@@ -15,11 +15,12 @@
   <div class="wrap">
     <a href="index.html" class="logo z" style="line-height:1">أدرى</a>
     <nav aria-label="المنصة">
-      <a href="#explore" aria-current="page">اكتشف</a>
-      <a href="verify.html">تحقّق من المحتوى</a>
-      <a href="check.html">افحص محتواك</a>
+      <a href="#explore" aria-current="page">اكسبلور أدرى</a>
+      <a href="verify.html">رمز أدرى</a>
+      <a href="check.html">فحص أدرى</a>
     </nav>
-    <a class="btn" href="check.html">افحص محتواك</a>
+    <div style="display:flex;gap:10px;align-items:center"><button type="button" data-proj></button>
+    <a class="btn" href="check.html">فحص أدرى</a></div>
   </div>
 </header>
 
@@ -43,14 +44,14 @@
   <p class="tag">الدولة السعودية الأولى · 1139هـ — 1233هـ</p>
   <h1 class="z" style="margin-top:10px">التاريخ السياسي <span class="hl">للدولة السعودية الأولى</span></h1>
   <div class="entries">
-    <a class="stamp" href="#explore"><div class="ph"><img src="assets/turaif.jpg" alt="حي الطريف في الدرعية"></div><div class="t"><b>اكتشف</b><span>EXPLORE</span></div></a>
-    <a class="stamp" href="verify.html"><div class="ph"><img src="assets/masmak.jpg" alt="قصر المصمك"></div><div class="t"><b>تحقّق من المحتوى</b><span>VERIFY</span></div></a>
-    <a class="stamp" href="check.html"><div class="ph"><img src="assets/creator.jpg" alt="صانع محتوى يصوّر"></div><div class="t"><b>افحص محتواك</b><span>CHECK</span></div></a>
+    <a class="stamp" href="#explore"><div class="ph"><img src="assets/turaif.jpg" alt="حي الطريف في الدرعية"></div><div class="t"><b>اكسبلور أدرى</b><span>EXPLORE</span></div></a>
+    <a class="stamp" href="verify.html"><div class="ph"><img src="assets/masmak.jpg" alt="قصر المصمك"></div><div class="t"><b>رمز أدرى</b><span>VERIFY</span></div></a>
+    <a class="stamp" href="check.html"><div class="ph"><img src="assets/creator.jpg" alt="صانع محتوى يصوّر"></div><div class="t"><b>فحص أدرى</b><span>CHECK</span></div></a>
   </div>
 </section>
 <div class="band" aria-hidden="true"></div>
 
-<!-- ===== اكتشف: رف الكتب ===== -->
+<!-- ===== اكسبلور أدرى: رف الكتب ===== -->
 <style>
 #explore{padding:70px 0 0}
 .axes{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
@@ -85,7 +86,7 @@
 <section id="explore" aria-labelledby="exH">
   <div class="wrap">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
-      <div><p class="tag">ADRA · EXPLORE</p><h2 class="z" id="exH" style="font-size:clamp(40px,4.4vw,62px)">اكتشف</h2></div>
+      <div><p class="tag">ADRA · EXPLORE</p><h2 class="z" id="exH" style="font-size:clamp(40px,4.4vw,62px)">اكسبلور أدرى</h2></div>
       <p style="color:var(--soft)">نطاق معرفي محدد اليوم، قابل للتوسع مستقبلًا.</p>
     </div>
     <div class="axes" id="axes" role="group" aria-label="المحاور" style="margin-top:22px"></div>
@@ -111,13 +112,13 @@
 <section class="wrap duo">
   <form class="card reveal" id="verify" action="verify.html" aria-labelledby="vH">
     <img class="icon" src="assets/check.png" alt="">
-    <h2 class="z" id="vH">تحقّق من المحتوى</h2>
+    <h2 class="z" id="vH">رمز أدرى</h2>
     <label for="code" class="tag">رمز أدرى</label>
     <div class="code"><input class="input" id="code" name="code" placeholder="AD-XXXXX" autocomplete="off"><button class="btn" type="submit">تحقّق</button></div>
   </form>
   <div class="card reveal" id="check" style="background:var(--ink);color:#F2F2EC;border-color:var(--ink)">
     <img class="icon" src="assets/lens.png" alt="">
-    <h2 class="z">افحص محتواك</h2>
+    <h2 class="z">فحص أدرى</h2>
     <p style="color:#B5B5AE">أدرى تفحص: الفيديو · الصور · المنشورات</p>
     <a class="btn lime" href="check.html" style="align-self:flex-start">ابدأ الفحص ←</a>
   </div>
@@ -196,5 +197,6 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="menu.js"></script>
 </body>
 </html>

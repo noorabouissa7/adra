@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تحقّق من المحتوى — أدرى</title>
+<title>رمز أدرى — أدرى</title>
 <meta name="claude:search" content="صفحة التحقق في منصة أدرى: يكتب المتابع رمز أدرى الظاهر على المقطع، فتظهر له بطاقة أدرى للمحتوى، والحساب الذي صدر له الرمز، وروابط النشر الرسمية. تصميم هادئ بخلفية رمادية فاتحة ولون ليموني.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Zain:wght@300;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -15,11 +15,12 @@
   <div class="wrap">
     <a href="index.html" class="logo z" style="line-height:1">أدرى</a>
     <nav aria-label="المنصة">
-      <a href="platform.html#explore">اكتشف</a>
-      <a href="verify.html" aria-current="page">تحقّق من المحتوى</a>
-      <a href="check.html">افحص محتواك</a>
+      <a href="platform.html#explore">اكسبلور أدرى</a>
+      <a href="verify.html" aria-current="page">رمز أدرى</a>
+      <a href="check.html">فحص أدرى</a>
     </nav>
-    <a class="btn" href="check.html">افحص محتواك</a>
+    <div style="display:flex;gap:10px;align-items:center"><button type="button" data-proj></button>
+    <a class="btn" href="check.html">فحص أدرى</a></div>
   </div>
 </header>
 
@@ -49,7 +50,7 @@
 <div class="wrap">
   <section class="ask" aria-labelledby="vH">
     <img src="assets/check.png" alt="" style="width:84px;height:84px;border-radius:20px;object-fit:cover;background:var(--ink)">
-    <h1 class="z" id="vH" style="margin-top:18px">تحقّق من <span class="hl">المحتوى</span></h1>
+    <h1 class="z" id="vH" style="margin-top:18px">رمز <span class="hl">أدرى</span></h1>
     <form id="vf">
       <label for="code" class="tag" style="position:absolute;top:-24px;right:0">رمز أدرى</label>
       <input class="input" id="code" placeholder="AD-XXXXX" autocomplete="off" required>
@@ -133,5 +134,6 @@ if (/^AD-[A-Z0-9]{5}$/.test(h)) { $('#code').value = h; lookup(h); }
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="menu.js"></script>
 </body>
 </html>
