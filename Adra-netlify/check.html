@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Zain:wght@300;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="platform.css">
+<style id="fut-css">.fut{display:inline-block;vertical-align:middle;font-family:"Tajawal",sans-serif;font-size:12px;font-weight:800;line-height:1;padding:5px 9px 4px;border-radius:999px;border:1.5px solid currentColor;margin-inline-start:8px;letter-spacing:0;white-space:nowrap;opacity:.85;text-shadow:none;-webkit-text-fill-color:currentColor}.stamp .t .fut{font-family:"Tajawal",sans-serif!important;letter-spacing:0!important;color:#F2F2EC!important;font-size:12px!important}.locked{position:relative;cursor:not-allowed}.locked:hover{transform:none!important}.lockp{display:grid;place-items:center;text-align:center;gap:14px;padding:clamp(40px,7vw,90px) 24px;border-radius:32px;background:#0A0A09;color:#F2F2EC}.lockp h2{font-family:"AdraZain","Zain",sans-serif;font-weight:800;font-size:clamp(40px,5vw,72px);line-height:1.1;margin:0}.lockp p{color:#B5B5AE;max-width:560px;margin:0;line-height:1.8}.lockp .pill{display:inline-block;background:#DFF15D;color:#0A0A09;font-weight:800;border-radius:999px;padding:8px 16px;font-size:14px}</style>
 </head>
 <body>
 
@@ -15,8 +16,8 @@
   <div class="wrap">
     <a href="index.html" class="logo z" style="line-height:1">أدرى</a>
     <nav aria-label="المنصة">
-      <a href="platform.html#explore">اكسبلور أدرى</a>
-      <a href="verify.html">رمز أدرى</a>
+      <a href="platform.html#explore">اكسبلور أدرى<span class="fut">خدمة مستقبلية</span></a>
+      <a href="verify.html">رمز أدرى<span class="fut">خدمة مستقبلية</span></a>
       <a href="check.html" aria-current="page">فحص أدرى</a>
     </nav>
     <div style="display:flex;gap:10px;align-items:center"><button type="button" data-proj></button>
@@ -104,13 +105,13 @@ textarea.input{padding:14px 16px;min-height:200px;resize:vertical;line-height:1.
         <button type="button" class="chip" data-t aria-pressed="false">منشورات</button>
       </div>
       <div class="tabs2" role="tablist" style="margin-top:20px">
-        <button type="button" role="tab" aria-selected="true" data-p="pEx">مقاطع جاهزة</button>
+                <button type="button" role="tab" aria-selected="true" data-p="pFile">ارفع ملفًا</button>
         <button type="button" role="tab" aria-selected="false" data-p="pTxt">الصق النص</button>
-        <button type="button" role="tab" aria-selected="false" data-p="pFile">ارفع ملفًا</button>
+
       </div>
-      <div class="pane on" id="pEx"><div class="exs" id="exs"></div></div>
+      <div class="pane" id="pEx" hidden><div class="exs" id="exs"></div></div>
       <div class="pane" id="pTxt"><label for="txt" class="tag">نص المقطع أو المنشور</label><textarea class="input" id="txt" style="margin-top:8px"></textarea></div>
-      <div class="pane" id="pFile">
+      <div class="pane on" id="pFile">
         <label class="drop" id="drop" for="file">
           <span class="scan" aria-hidden="true"></span>
           <img src="assets/lens.png" alt="" style="width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--ink)">
@@ -176,7 +177,7 @@ textarea.input{padding:14px 16px;min-height:200px;resize:vertical;line-height:1.
         </div>
       </aside>
     </div>
-    <div class="actions" style="max-width:none"><button class="btn ghost" type="button" data-go="1">عدّل محتواك وأعد الفحص</button><button class="btn" type="button" id="issue">أصدر رمز أدرى <span style="font-weight:500;opacity:.7">(اختياري)</span></button></div>
+    <div class="actions" style="max-width:none"><button class="btn ghost" type="button" data-go="1">عدّل محتواك وأعد الفحص</button><button class="btn" type="button" id="issue" disabled style="opacity:.55;cursor:not-allowed">رمز أدرى</button></div>
   </section>
 </div>
 
@@ -191,10 +192,10 @@ textarea.input{padding:14px 16px;min-height:200px;resize:vertical;line-height:1.
 </dialog>
 <dialog id="dlg">
   <img src="assets/check.png" alt="" style="width:80px;height:80px;border-radius:18px;object-fit:cover;background:#0A0A09">
-  <div id="dlgForm"><p class="z" style="font-size:26px;margin:14px 0 6px">أصدر رمز أدرى</p>
+  <div id="dlgForm"><p class="z" style="font-size:26px;margin:14px 0 6px">أصدر رمز أدرى<span class="fut">خدمة مستقبلية</span></p>
     <label for="acc" class="tag" style="display:block;text-align:start">حساب النشر</label><input class="input" id="acc" placeholder="@" dir="ltr" style="margin:6px 0 12px">
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" type="button" id="mk">أصدر الرمز</button><button class="btn ghost" type="button" class="x" data-x>إغلاق</button></div></div>
-  <div id="dlgDone" hidden><p class="tag" style="margin-top:16px">رمز أدرى</p><p id="code" style="font-family:var(--mono);font-size:34px;letter-spacing:.1em;direction:ltr;margin:6px 0 20px"></p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" id="toVerify" href="verify.html">تحقّق من المحتوى ←</a><button class="btn ghost" type="button" data-x>إغلاق</button></div></div>
+  <div id="dlgDone" hidden><p class="tag" style="margin-top:16px">رمز أدرى<span class="fut">خدمة مستقبلية</span></p><p id="code" style="font-family:var(--mono);font-size:34px;letter-spacing:.1em;direction:ltr;margin:6px 0 20px"></p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" id="toVerify" href="verify.html">تحقّق من المحتوى ←</a><button class="btn ghost" type="button" data-x>إغلاق</button></div></div>
 </dialog>
 
 <footer class="foot">
@@ -206,7 +207,7 @@ textarea.input{padding:14px 16px;min-height:200px;resize:vertical;line-height:1.
 <script>
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = v => String(v ?? '').replace(/[&>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const QS = ['مين أدرى؟', 'وش العلم الاكيد؟', 'صدق السالفة؟', 'قالها كذا فعلا؟', 'هالخبر مؤكد؟', 'وش مصدره؟'];
 let step = 1, KB = null, EX = [], pickedEx = -1, source = { title: '', text: '', url: '' }, sentences = [], report = null;
 
@@ -222,7 +223,7 @@ $$('.tabs2 button').forEach(b => b.addEventListener('click', () => { $$('.tabs2 
 
 /* ---------- البيانات: قاعدة المعرفة والمقاطع ---------- */
 const kbP = fetch('kb.json').then(r => r.json()).then(d => KB = d.topics.filter(t => t.status !== 'soon' || (t.facts || []).length));
-fetch('examples.json').then(r => r.json()).then(d => {
+Promise.resolve([]).then(d => {
   EX = d;
   $('#exs').innerHTML = d.map((e, i) => `<button type="button" class="ex" data-i="${i}" aria-pressed="false"><span class="pl" style="background:${e.platform === 'youtube' ? '#C4302B' : '#0A0A09'}">${e.platform === 'youtube' ? 'YT' : 'TT'}</span><span><b>${esc(e.name)}</b><small>${esc(e.text.slice(0, 90))}…</small></span></button>`).join('');
 });

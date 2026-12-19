@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Zain:wght@300;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="platform.css">
+<style id="fut-css">.fut{display:inline-block;vertical-align:middle;font-family:"Tajawal",sans-serif;font-size:12px;font-weight:800;line-height:1;padding:5px 9px 4px;border-radius:999px;border:1.5px solid currentColor;margin-inline-start:8px;letter-spacing:0;white-space:nowrap;opacity:.85;text-shadow:none;-webkit-text-fill-color:currentColor}.stamp .t .fut{font-family:"Tajawal",sans-serif!important;letter-spacing:0!important;color:#F2F2EC!important;font-size:12px!important}.locked{position:relative;cursor:not-allowed}.locked:hover{transform:none!important}.lockp{display:grid;place-items:center;text-align:center;gap:14px;padding:clamp(40px,7vw,90px) 24px;border-radius:32px;background:#0A0A09;color:#F2F2EC}.lockp h2{font-family:"AdraZain","Zain",sans-serif;font-weight:800;font-size:clamp(40px,5vw,72px);line-height:1.1;margin:0}.lockp p{color:#B5B5AE;max-width:560px;margin:0;line-height:1.8}.lockp .pill{display:inline-block;background:#DFF15D;color:#0A0A09;font-weight:800;border-radius:999px;padding:8px 16px;font-size:14px}</style>
 </head>
 <body>
 
@@ -15,8 +16,8 @@
   <div class="wrap">
     <a href="index.html" class="logo z" style="line-height:1">أدرى</a>
     <nav aria-label="المنصة">
-      <a href="#explore" aria-current="page">اكسبلور أدرى</a>
-      <a href="verify.html">رمز أدرى</a>
+      <a href="#explore">اكسبلور أدرى<span class="fut">خدمة مستقبلية</span></a>
+      <a href="verify.html">رمز أدرى<span class="fut">خدمة مستقبلية</span></a>
       <a href="check.html">فحص أدرى</a>
     </nav>
     <div style="display:flex;gap:10px;align-items:center"><button type="button" data-proj></button>
@@ -30,7 +31,7 @@
 .intro h1{font-size:clamp(40px,5.4vw,76px)}
 .entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:44px}
 .stamp{--r:9px;display:block;background:var(--ink);color:#F2F2EC;padding:22px 22px 26px;-webkit-mask:radial-gradient(var(--r) at var(--r) var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));mask:radial-gradient(var(--r) at var(--r) var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.stamp:hover{transform:translateY(-6px) rotate(-1deg)}
+.stamp.locked{opacity:.6;filter:saturate(.4)}.stamp:not(.locked):hover{transform:translateY(-6px) rotate(-1deg)}
 .stamp .ph{position:relative;aspect-ratio:4/3;overflow:hidden;border:1px solid rgba(242,242,236,.35)}
 .stamp .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.35) brightness(1.05);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
 .stamp .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(10,10,9,.75));mix-blend-mode:multiply}
@@ -44,8 +45,8 @@
   <p class="tag">الدولة السعودية الأولى · 1139هـ — 1233هـ</p>
   <h1 class="z" style="margin-top:10px">التاريخ السياسي <span class="hl">للدولة السعودية الأولى</span></h1>
   <div class="entries">
-    <a class="stamp" href="#explore"><div class="ph"><img src="assets/turaif.jpg" alt="حي الطريف في الدرعية"></div><div class="t"><b>اكسبلور أدرى</b><span>EXPLORE</span></div></a>
-    <a class="stamp" href="verify.html"><div class="ph"><img src="assets/masmak.jpg" alt="قصر المصمك"></div><div class="t"><b>رمز أدرى</b><span>VERIFY</span></div></a>
+    <div class="stamp locked" aria-disabled="true"><div class="ph"><img src="assets/turaif.jpg" alt="حي الطريف في الدرعية"></div><div class="t"><b>اكسبلور أدرى<span class="fut">خدمة مستقبلية</span></b><span>EXPLORE</span></div></div>
+    <div class="stamp locked" aria-disabled="true"><div class="ph"><img src="assets/masmak.jpg" alt="قصر المصمك"></div><div class="t"><b>رمز أدرى<span class="fut">خدمة مستقبلية</span></b><span>VERIFY</span></div></div>
     <a class="stamp" href="check.html"><div class="ph"><img src="assets/creator.jpg" alt="صانع محتوى يصوّر"></div><div class="t"><b>فحص أدرى</b><span>CHECK</span></div></a>
   </div>
 </section>
@@ -86,8 +87,8 @@
 <section id="explore" aria-labelledby="exH">
   <div class="wrap">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
-      <div><p class="tag">ADRA · EXPLORE</p><h2 class="z" id="exH" style="font-size:clamp(40px,4.4vw,62px)">اكسبلور أدرى</h2></div>
-      <p style="color:var(--soft)">نطاق معرفي محدد اليوم، قابل للتوسع مستقبلًا.</p>
+      <div><p class="tag">ADRA · EXPLORE</p><h2 class="z" id="exH" style="font-size:clamp(40px,4.4vw,62px)">اكسبلور أدرى<span class="fut">خدمة مستقبلية</span></h2></div>
+      <p style="color:var(--soft)">خدمة ضمن مسارات التطوير المستقبلية · تصفّح الرف، وفتح المواضيع قريبًا.</p>
     </div>
     <div class="axes" id="axes" role="group" aria-label="المحاور" style="margin-top:22px"></div>
   </div>
@@ -96,7 +97,7 @@
     <button class="arw" type="button" id="prev" style="right:clamp(14px,4vw,48px)" aria-label="الموضوع السابق">→</button>
     <button class="arw" type="button" id="next" style="left:clamp(14px,4vw,48px)" aria-label="الموضوع التالي">←</button>
     <div class="cap" aria-live="polite"><div class="m"><div id="capIn"><p class="z" id="capT" style="font-size:34px">—</p><p class="tag" id="capY"></p></div></div>
-      <a class="btn" id="openCh" href="topic.html" style="margin-top:14px">افتح الموضوع ←</a></div>
+      <a class="btn" id="openCh" href="topic.html" hidden style="display:none!important">افتح الموضوع ←</a></div>
   </div>
 </section>
 
@@ -110,12 +111,7 @@
 @media(max-width:820px){.duo{grid-template-columns:1fr}}
 </style>
 <section class="wrap duo">
-  <form class="card reveal" id="verify" action="verify.html" aria-labelledby="vH">
-    <img class="icon" src="assets/check.png" alt="">
-    <h2 class="z" id="vH">رمز أدرى</h2>
-    <label for="code" class="tag">رمز أدرى</label>
-    <div class="code"><input class="input" id="code" name="code" placeholder="AD-XXXXX" autocomplete="off"><button class="btn" type="submit">تحقّق</button></div>
-  </form>
+  <div class="card reveal locked" id="verify" style="opacity:.75"><img class="icon" src="assets/check.png" alt=""><h2 class="z" id="vH">رمز أدرى<span class="fut">خدمة مستقبلية</span></h2><p style="color:var(--soft)">ميزة مقترحة للتطوير والتوسع.</p><div class="code"><input class="input" placeholder="AD-XXXXX" disabled aria-label="رمز أدرى (غير متاح)"><button class="btn" type="button" disabled style="opacity:.5">تحقّق</button></div></div>
   <div class="card reveal" id="check" style="background:var(--ink);color:#F2F2EC;border-color:var(--ink)">
     <img class="icon" src="assets/lens.png" alt="">
     <h2 class="z">فحص أدرى</h2>
@@ -177,7 +173,7 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 els.forEach((el, v) => { el.addEventListener('pointerenter', () => hover = v); el.addEventListener('pointerleave', () => { if (hover === v) hover = -1; });
-  el.addEventListener('click', () => { if (sup) return; const r = rel(v); if (Math.abs(r) < .5) { const c = CH[v % N]; if (c.href) location.href = c.href; } else T = Math.round(T + r); }); });
+  el.addEventListener('click', () => { if (sup) return; const r = rel(v); if (Math.abs(r) < .5) { const c = CH[v % N];  } else T = Math.round(T + r); }); });
 shelf.addEventListener('pointermove', e => { const r = shelf.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; inside = true;
   if (drag) { const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) drag.on = true; if (drag.on) T = drag.T + dx / (ws + gap); } });
 shelf.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; drag = { x: e.clientX, T, on: false }; });

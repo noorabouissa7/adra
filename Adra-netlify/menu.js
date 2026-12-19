@@ -6,7 +6,7 @@
     ['الحوكمة', [['policies', 'السياسات التحريرية والتشريعات', 'library'], ['kpis', 'مؤشرات الأداء', 'office']]],
     ['التصميم', [['identity', 'الهوية البصرية والتحريرية', 'turaif'], ['prototype', 'النموذج الأولي', 'creator']]],
     ['التنفيذ', [['operations', 'التشغيل والاستدامة', 'masmak'], ['partners', 'الشراكات', 'library'], ['future', 'التطوير المستقبلي', 'diriyah-old'], ['echo', 'صدى الفكرة', 'salwa']]],
-    ['المنصة التجريبية', [['@check.html', 'فحص أدرى', 'creator'], ['@platform.html#explore', 'اكسبلور أدرى', 'turaif'], ['@verify.html', 'رمز أدرى', 'tvwatch']]]
+    ['المنصة التجريبية', [['@check.html', 'فحص أدرى', 'creator'], ['@platform.html#explore', 'اكسبلور أدرى', 'turaif', 1], ['@verify.html', 'رمز أدرى', 'tvwatch', 1]]]
   ];
   const onHome = !!document.getElementById('file');
   const href = id => id[0] === '@' ? id.slice(1) : (onHome ? '#' + id : 'index.html#' + id);
@@ -28,6 +28,7 @@
 .pm .grp>p{margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:#7E7E76;padding-top:14px}
 .pm ul{list-style:none;margin:0;padding:0}
 .pm .it{display:flex;align-items:baseline;gap:14px;font-family:'AdraZain','Zain',sans-serif;font-weight:800;font-size:clamp(26px,3.2vw,48px);line-height:1.32;color:#F2F2EC;text-decoration:none;transition:color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.pm .pm-fut{align-self:center;font-family:Tajawal,sans-serif;font-size:13px;font-weight:800;border:1.5px solid currentColor;border-radius:999px;padding:5px 10px 4px;opacity:.8;white-space:nowrap}
 .pm .it small{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:400;color:#6E6E66;transition:color .25s}
 .pm .it .w{display:inline-block;overflow:hidden;vertical-align:bottom}
 .pm .it .w>span{display:inline-block;transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -47,7 +48,7 @@
   const el = document.createElement('div'); el.className = 'pm'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'قائمة أدرى');
   el.innerHTML = `<div class="cur"></div><div class="box">
   <div class="top"><a class="lg" href="${onHome ? '#top' : 'index.html'}">أدرى</a><button class="x" type="button" data-close>إغلاق ×</button></div>
-  <div class="cols"><nav aria-label="أقسام أدرى">${G.map(g => `<div class="grp"><p>${g[0]}</p><ul>${g[1].map(it => { n++; return `<li><a class="it" href="${href(it[0])}" data-id="${it[0]}" data-img="${it[2]}"><small>${String(n).padStart(2, '0')}</small><span class="w"><span style="transition-delay:${(.3 + n * .025).toFixed(3)}s">${it[1]}</span></span></a></li>`; }).join('')}</ul></div>`).join('')}</nav>
+  <div class="cols"><nav aria-label="أقسام أدرى">${G.map(g => `<div class="grp"><p>${g[0]}</p><ul>${g[1].map(it => { n++; return `<li><a class="it" href="${href(it[0])}" data-id="${it[0]}" data-img="${it[2]}"><small>${String(n).padStart(2, '0')}</small><span class="w"><span style="transition-delay:${(.3 + n * .025).toFixed(3)}s">${it[1]}</span></span>${it[3] ? '<span class="pm-fut">خدمة مستقبلية</span>' : ''}</a></li>`; }).join('')}</ul></div>`).join('')}</nav>
   <div class="prev" aria-hidden="true"><p></p></div></div></div><div class="band" aria-hidden="true"></div>`;
   const prev = el.querySelector('.prev');
   [...new Set(G.flatMap(g => g[1].map(i => i[2])))].forEach(k => prev.insertAdjacentHTML('afterbegin', `<img src="assets/${k}.jpg" data-k="${k}" alt="" loading="lazy">`));

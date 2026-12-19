@@ -27,6 +27,7 @@ h1,h2,h3,p{margin:0}
 :focus-visible{outline:2px solid var(--olive);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="fut-css">.fut{display:inline-block;vertical-align:middle;font-family:"Tajawal",sans-serif;font-size:12px;font-weight:800;line-height:1;padding:5px 9px 4px;border-radius:999px;border:1.5px solid currentColor;margin-inline-start:8px;letter-spacing:0;white-space:nowrap;opacity:.85;text-shadow:none;-webkit-text-fill-color:currentColor}.stamp .t .fut{font-family:"Tajawal",sans-serif!important;letter-spacing:0!important;color:#F2F2EC!important;font-size:12px!important}.locked{position:relative;cursor:not-allowed}.locked:hover{transform:none!important}.lockp{display:grid;place-items:center;text-align:center;gap:14px;padding:clamp(40px,7vw,90px) 24px;border-radius:32px;background:#0A0A09;color:#F2F2EC}.lockp h2{font-family:"AdraZain","Zain",sans-serif;font-weight:800;font-size:clamp(40px,5vw,72px);line-height:1.1;margin:0}.lockp p{color:#B5B5AE;max-width:560px;margin:0;line-height:1.8}.lockp .pill{display:inline-block;background:#DFF15D;color:#0A0A09;font-weight:800;border-radius:999px;padding:8px 16px;font-size:14px}</style>
 </head>
 <body>
 
@@ -109,6 +110,9 @@ h1,h2,h3,p{margin:0}
 .stack .sc .tx{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between}
 .stack .sc .tx p.z{font-size:clamp(34px,4vw,60px)}
 .stack .sc .tx p.z small{display:block;font-family:var(--mono);font-size:13px;font-weight:400;color:var(--lime);letter-spacing:.04em;margin-top:6px}
+.aboutsub{font-size:clamp(18px,1.6vw,24px);line-height:1.75;color:var(--soft);max-width:980px;margin-top:18px}
+.stack .sc .tx p.scnote{margin-top:14px;font-size:14px;font-weight:700;color:var(--lime);display:flex;gap:8px;align-items:center}
+.stack .sc .tx p.scnote::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none}
 .stack .sc .tx p.d{font-size:clamp(16px,1.3vw,19px);color:#C9C9C2;max-width:520px}
 .stack .sc .ph{position:relative;overflow:hidden}
 .stack .sc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
@@ -119,12 +123,13 @@ h1,h2,h3,p{margin:0}
 <section id="about" aria-labelledby="aboutH">
   <div class="wrap">
     <p class="tag" style="color:var(--olive);margin-bottom:22px">عن أدرى / ABOUT</p>
-    <h2 class="z lead" id="aboutH" data-words>منصة إعلامية رقمية سعودية ذكية متعددة القنوات، تُمكّن صنّاع المحتوى والمهتمين بصناعته من تقديم محتوى أكثر موثوقية.</h2>
+    <h2 class="z lead" id="aboutH" data-words>منصة إعلامية رقمية سعودية ذكية متعددة القنوات، تُمكّن صنّاع المحتوى والمهتمين بصناعته من تقديم محتوى أكثر موثوقية،</h2>
+    <p class="aboutsub">عبر حلول معرفية وتقنية تعزز الموثوقية، وتثري الإبداع، وتعزز قوة تأثير المحتوى السعودي بما يسهم في تعزيز جودة المعرفة التي يتلقاها المجتمع عبر المنصات الرقمية.</p>
     <p class="tag" style="margin-top:34px">ماذا تقدم أدرى</p>
     <div class="stack" id="stack">
-      <article class="sc" style="--i:0"><div class="tx"><img src="assets/lens.png" alt="" style="width:64px;height:64px;border-radius:14px"><p class="z">فحص أدرى<small>لمحتوى أكثر موثوقية</small></p><p class="d">فحص النصوص والمحتوى الوارد في الصور ومقاطع الفيديو قبل النشر، وتقديم ملاحظات إرشادية تساعد صانع المحتوى على تعزيز دقة معلوماته وموثوقية محتواه.</p></div><div class="ph"><img src="assets/creator.jpg" alt="صانع محتوى يصوّر بالكاميرا"></div></article>
-      <article class="sc" style="--i:1"><div class="tx"><img src="assets/map.png" alt="" style="width:64px;height:64px;border-radius:14px"><p class="z">اكسبلور أدرى<small>لآفاق معرفية وإبداعية أوسع</small></p><p class="d">اقتراح موضوعات هادفة وموثوقة، تُثري المعرفة وتفتح أمام صنّاع المحتوى والمهتمين بصناعته زوايا جديدة.</p></div><div class="ph"><img src="assets/library.jpg" alt="مكتبة كتب قديمة"></div></article>
-      <article class="sc" style="--i:2"><div class="tx"><img src="assets/check.png" alt="" style="width:64px;height:64px;border-radius:14px"><p class="z">رمز أدرى<small>لثقة تمتد إلى المتابع</small></p><p class="d">رمز رقمي قابل للمسح، يرافق المحتوى المنشور ويتيح للمتابع الاطلاع على نتائج فحصه ومستوى موثوقيته، بما يعزز الشفافية والثقة بين صانع المحتوى والمتلقي.</p></div><div class="ph"><img src="assets/greenstudio.jpg" alt="استوديو تصوير"></div></article>
+      <article class="sc" style="--i:0"><div class="tx"><img src="assets/lens.png" alt="" style="width:64px;height:64px;border-radius:14px"><p class="z">فحص أدرى<small>لمحتوى أكثر موثوقية</small></p><p class="d">فحص النصوص والمحتوى الوارد في الصور ومقاطع الفيديو قبل النشر، وتقديم ملاحظات إرشادية تساعد صانع المحتوى على تعزيز دقة معلوماته وموثوقية محتواه.</p><p class="scnote">محور النموذج الأولي: التاريخ السياسي للدولة السعودية الأولى.</p></div><div class="ph"><img src="assets/creator.jpg" alt="صانع محتوى يصوّر بالكاميرا"></div></article>
+      <article class="sc" style="--i:1"><div class="tx"><img src="assets/map.png" alt="" style="width:64px;height:64px;border-radius:14px"><p class="z">اكسبلور أدرى<span class="fut">خدمة مستقبلية</span><small>لآفاق معرفية وإبداعية أوسع</small></p><p class="d">اقتراح موضوعات هادفة وموثوقة، تُثري المعرفة وتفتح أمام صنّاع المحتوى والمهتمين بصناعته زوايا جديدة.</p><p class="scnote">خدمة ضمن مسارات التطوير المستقبلية.</p></div><div class="ph"><img src="assets/library.jpg" alt="مكتبة كتب قديمة"></div></article>
+      <article class="sc" style="--i:2"><div class="tx"><img src="assets/check.png" alt="" style="width:64px;height:64px;border-radius:14px"><p class="z">رمز أدرى<span class="fut">خدمة مستقبلية</span><small>لثقة تمتد إلى المتابع</small></p><p class="d">رمز رقمي قابل للمسح، يرافق المحتوى المنشور ويتيح للمتابع الاطلاع على نتائج فحصه ومستوى موثوقيته، بما يعزز الشفافية والثقة بين صانع المحتوى والمتلقي.</p><p class="scnote">ميزة مقترحة للتطوير والتوسع.</p></div><div class="ph"><img src="assets/greenstudio.jpg" alt="استوديو تصوير"></div></article>
     </div>
   </div>
 </section>
@@ -302,10 +307,10 @@ h1,h2,h3,p{margin:0}
     <div class="wui">
       <div class="arr"><button type="button" id="wprev" aria-label="الموضوع السابق">→</button><button type="button" id="wnext" aria-label="الموضوع التالي">←</button></div>
       <p class="hint" id="whint">انزل أو اسحب لتمشي في الدرعية<br>اضغط على صورة لتقترب منها</p>
-      <div class="cap"><p class="tag">اكسبلور أدرى · أنت تمشي في</p><h2 class="z" id="walkH">الدرعية</h2></div>
+      <div class="cap"><p class="tag">اكسبلور أدرى<span class="fut">خدمة مستقبلية</span> · أنت تمشي في</p><h2 class="z" id="walkH">الدرعية</h2></div>
       <div class="ctl"><button type="button" id="wlist">كل المواضيع</button><a href="platform.html#explore">ادخل المنصة ←</a></div>
       <div class="pill" id="wpill">افتح الموضوع</div>
-      <div class="grid" id="wgrid" role="dialog" aria-label="مواضيع الدولة السعودية الأولى"><button type="button" class="btn lime gx" id="wgx">إغلاق ×</button><p class="tag" style="color:var(--lime)">اكسبلور أدرى</p><h2 class="z" style="font-size:clamp(36px,5vw,64px);color:#F6EBD9">مواضيع الدولة السعودية الأولى</h2><div class="cards" id="wcards"></div></div>
+      <div class="grid" id="wgrid" role="dialog" aria-label="مواضيع الدولة السعودية الأولى"><button type="button" class="btn lime gx" id="wgx">إغلاق ×</button><p class="tag" style="color:var(--lime)">اكسبلور أدرى<span class="fut">خدمة مستقبلية</span></p><h2 class="z" style="font-size:clamp(36px,5vw,64px);color:#F6EBD9">مواضيع الدولة السعودية الأولى</h2><div class="cards" id="wcards"></div></div>
       <div class="sheet" id="wsheet" role="dialog" aria-label="الموضوع"><button class="x" type="button" id="wshX" aria-label="إغلاق">×</button><div class="row"><img id="wshI" alt=""><div><p class="tag" id="wshT" style="color:#5E6B00"></p><h3 class="z" id="wshH" style="font-size:clamp(30px,3.4vw,46px)"></h3><a class="btn" id="wshA" href="platform.html#explore" style="margin-top:16px">افتح الموضوع ←</a></div></div></div>
     </div>
   </div>
@@ -446,7 +451,7 @@ h1,h2,h3,p{margin:0}
 #file .ftl b{display:block;color:#F2F2EC;font-size:18px}
 #file .fslot{border:2px dashed var(--line);border-radius:18px;padding:24px;display:grid;place-items:center;text-align:center;color:var(--soft);min-height:150px;font-weight:700}
 #file .fbig{font-family:var(--z);font-weight:800;font-size:clamp(30px,3.6vw,50px);line-height:1.45}
-#file .nscene{position:relative;height:420vh;width:100vw;margin-inline:calc(50% - 50vw);background:#0A0A09;color:#F2F2EC;margin-top:20px}
+#file .nscene{position:relative;height:340vh;width:100vw;margin-inline:calc(50% - 50vw);background:#0A0A09;color:#F2F2EC;margin-top:20px}
 #file .nstage{position:sticky;top:0;height:100svh;overflow:hidden}
 #file .nsl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 24px;opacity:0;transform:translateY(40px);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
 #file .nsl.in{opacity:1;transform:none}
@@ -460,6 +465,37 @@ h1,h2,h3,p{margin:0}
 #file .nrail{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
 #file .nrail i{width:34px;height:3px;border-radius:3px;background:#2E2E2A;transition:background .3s}
 #file .nrail i.act{background:#DFF15D}
+#file .fnumpanel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:#0A0A09;color:#F2F2EC;border-radius:30px;padding:clamp(18px,3vw,32px);margin-top:18px}
+#file .fnt{background:#1C1C19;border-radius:20px;padding:20px}
+#file .fnt .fnum{color:#DFF15D;margin:0}
+#file .fnt p:last-child{color:#C9C9C2;font-weight:700;margin-top:6px}
+#file .fnparts{grid-column:1/-1;background:#1C1C19;border-radius:20px;padding:20px}
+#file .fnparts .ft{color:#F2F2EC}
+#file .fnbar{display:flex;gap:4px;height:12px;margin:14px 0 12px}
+#file .fnbar i{border-radius:6px;transform-origin:right;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+#file .fnparts.in .fnbar i{transform:none}
+#file .fnleg{display:flex;flex-wrap:wrap;gap:8px 28px;color:#C9C9C2}
+#file .fnleg b{font-family:var(--z);font-size:30px;color:#F2F2EC;margin-left:8px}
+#file .fnparts .fsm{color:#8A8A84;margin-top:10px}
+@media(max-width:760px){#file .fnumpanel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#file .ftree{background:#0A0A09;color:#F2F2EC;border-radius:30px;padding:clamp(20px,3.5vw,44px);margin-top:18px;display:grid;justify-items:center;gap:10px;text-align:center}
+#file .ftlb{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:#8A8A84}
+#file .ftr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:900px}
+#file .ftc{background:#1C1C19;border:1px solid #2E2E2A;border-radius:18px;padding:16px 18px;font-weight:700;line-height:1.6}
+#file .ftw{width:100%;max-width:900px;display:grid;gap:6px}
+#file .ftcore{width:100%;max-width:900px;background:#DFF15D;color:#0A0A09;border:0;font-family:var(--z);font-weight:800;font-size:clamp(24px,2.8vw,38px);line-height:1.35;padding:26px}
+#file .ftroot{border-color:#839502}
+#file .ftroot b{display:block;color:#DFF15D;font-family:var(--z);font-size:24px;margin-bottom:4px}
+#file .fta{width:2px;height:30px;background:linear-gradient(#839502,#DFF15D);position:relative}
+#file .fta::before{content:"";position:absolute;top:-2px;left:50%;width:10px;height:10px;border-top:2px solid #DFF15D;border-left:2px solid #DFF15D;transform:translateX(-50%) rotate(45deg)}
+#file .ftfoot{font-size:13px;color:#8A8A84;margin-top:8px}
+@media(max-width:700px){#file .ftr3{grid-template-columns:1fr}}
+#file .fposts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.82fr);gap:14px;align-items:start;margin-top:16px}
+#file .fposts figure{margin:0;border-radius:22px;overflow:hidden;background:#0A0A09;box-shadow:0 20px 40px -28px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#file .fposts figure:hover{transform:translateY(-6px) rotate(-.6deg)}
+#file .fposts img,#file .fposts video{display:block;width:100%;height:auto}
+#file .fposts figcaption{font-family:var(--mono);font-size:12px;color:#C9C9C2;padding:10px 14px;background:#0A0A09}
+@media(max-width:900px){#file .fposts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #file .hscene{position:relative;height:330vh;width:100vw;margin-inline:calc(50% - 50vw);background:#0A0A09;color:#F2F2EC}
 #file .hstage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
 #file .htrack{display:flex;gap:24px;padding:0 6vw;will-change:transform;align-items:stretch}
@@ -523,14 +559,24 @@ h1,h2,h3,p{margin:0}
     <div class="frh"><p class="tag">المنصة · التحدي الإعلامي</p><h2 class="z" id="challengeH">التحدي <span class="hl">الإعلامي</span></h2></div>
 <div class="fdk"><p class="ft">01 / التحدي الإعلامي</p><h3>من المعلومة إلى المحتوى، كيف نعزّز الموثوقية؟</h3><p>رغم حرص صنّاع المحتوى على التحقق من المعلومات قبل نشرها، يواجه بعضهم تحديات في الوصول إلى المصادر، والتأكد من دقة المعلومات، والمقارنة بينها وتوثيقها.</p><p style="margin-top:10px">ومن هنا ينطلق التحدي الإعلامي لأدرى في تعزيز موثوقية المحتوى التاريخي السعودي، من خلال تمكين صانع المحتوى في مرحلة ما قبل النشر.</p></div>
 
-  <h3 class="fsub"><small>02 — التحدي بالأرقام · 03 — الأعراض ومظاهر المشكلة</small>من الواقع بدأنا</h3>
+  <h3 class="fsub"><small>02 — التحدي بالأرقام</small>من الواقع بدأنا</h3>
   <p class="fmut">استبيان استكشافي ورصد إعلامي لفهم واقع صناعة المحتوى وتحديات موثوقيته.</p>
+  <div class="fnumpanel">
+    <div class="fnt"><p class="fnum">249</p><p>مشاركًا في الاستبيان</p></div>
+    <div class="fnt"><p class="fnum">3</p><p>فئات بحثية</p></div>
+    <div class="fnt"><p class="fnum">19</p><p>محتوى مرصودًا</p></div>
+    <div class="fnt"><p class="fnum">19</p><p>محتوى شمله التدقيق التفصيلي</p></div>
+    <div class="fnparts"><p class="ft">المشاركون في الاستبيان</p>
+      <div class="fnbar" aria-hidden="true"><i style="flex:73;background:#839502"></i><i style="flex:71;background:#DFF15D"></i><i style="flex:105;background:#C8CF7C"></i></div>
+      <div class="fnleg"><span><b>73</b>صنّاع محتوى</span><span><b>71</b>مهتمون بصناعة المحتوى</span><span><b>105</b>متابعون للمحتوى</span></div>
+      <p class="fsm">63% من المشاركين ضمن الفئة العمرية 18–34 عامًا.</p></div>
+  </div>
+  <h3 class="fsub"><small>03 — الأعراض ومظاهر المشكلة · المستوى الأول</small>أين تظهر تحديات الموثوقية؟</h3>
   <div class="nscene" data-scene="nums"><div class="nstage">
-    <div class="nsl"><p class="nbig" data-v="249">0</p><p class="ncap">مشاركًا في الاستبيان، من 3 فئات بحثية</p><div class="nparts"><span><i style="background:#839502"></i>73 صنّاع محتوى</span><span><i style="background:#DFF15D"></i>71 مهتمون بصناعة المحتوى</span><span><i style="background:#C8CF7C"></i>105 متابعون للمحتوى</span></div><p class="nsrc">63% من المشاركين ضمن الفئة العمرية 18–34 عامًا · 19 محتوى مرصودًا شملها التدقيق التفصيلي</p></div>
     <div class="nsl"><p class="ntag">أثناء صناعة المحتوى</p><p class="nbig" data-v="52.1" data-d="1" data-suf="%">0</p><p class="ncap">اختاروا التأكد من دقة المعلومات ضمن أكثر ما يستهلك وقتهم في البحث.</p><p class="nsrc">38 من 73 صانع محتوى.</p></div>
     <div class="nsl"><p class="ntag">في المحتوى المنشور</p><p class="nbig" data-v="15" data-pre="" data-suf=" من 19">0</p><p class="ncap">محتوى لم يُذكر فيه المصدر، وفق سجلات الرصد التفصيلي.</p><p class="nsrc">عينة استكشافية من تيك توك ويوتيوب.</p></div>
     <div class="nsl"><p class="ntag">عند تلقي المحتوى</p><p class="nbig" data-v="46.7" data-d="1" data-suf="%">0</p><p class="ncap">أفادوا بأنهم سبق أن صدقوا معلومة ثم اكتشفوا أنها غير دقيقة.</p><p class="nsrc">49 من 105 متابعين · تمثل المراحل رحلة المعلومة، ولا تثبت علاقة سببية بين النتائج الثلاث.</p></div>
-    <div class="nrail"><i></i><i></i><i></i><i></i></div>
+    <div class="nrail"><i></i><i></i><i></i></div>
   </div></div>
   <h3 class="fsub"><small>04 — المشكلة المركزية · المستوى الثاني</small></h3>
   <div class="fdk"><h3 style="font-size:clamp(28px,3.2vw,44px)">التحدي ليس في الحرص على التحقق فحسب، بل في القدرة على استكماله بكفاءة.</h3><p>الصعوبات التي تواجه بعض صنّاع المحتوى في التحقق من المعلومات وتوثيقها وتوظيفها بدقة قبل النشر، بما يحد من قدرتهم على تعزيز موثوقية المحتوى التاريخي.</p></div>
@@ -545,15 +591,20 @@ h1,h2,h3,p{margin:0}
   <div class="fdk" style="margin-top:14px"><p class="ft">المعرفة بمهارات التحقق</p><p class="fnum pu">28.2%</p><p>من المهتمين بصناعة المحتوى توقعوا أن يكون نقص معرفتهم بعملية التحقق أبرز تحدٍّ يواجههم.</p><p class="fsm" style="margin-top:6px">20 من 71 مشاركًا لم يبدأوا صناعة المحتوى.</p></div>
 
   <h3 class="fsub"><small>06 — شجرة المشكلة الإعلامية</small>من الجذر إلى الأثر</h3>
-  <div class="hscene" data-scene="h"><div class="hstage"><div class="htrack">
-    <article class="hc" style="background:#839502;color:#fff"><p class="htag">المستوى الثالث · الأسباب المحتملة</p><div class="hl3"><div><b>المعلومات</b><span>تضارب الروايات ومهارات التحقق</span></div><div><b>المصادر</b><span>الوصول للمصدر وتشتت المصادر</span></div><div><b>الوقت</b><span>ضيق الوقت وجهد التحقق</span></div></div></article>
-    <span class="harw" aria-hidden="true">←</span>
-    <article class="hc wide" style="background:#DFF15D;color:#0A0A09"><p class="htag">المستوى الثاني · المشكلة المركزية</p><h4 class="hbig">صعوبات التحقق والتوثيق وتوظيف المعلومات بدقة قبل النشر</h4></article>
-    <span class="harw" aria-hidden="true">←</span>
-    <article class="hc" style="background:#C8CF7C;color:#0A0A09"><p class="htag">المستوى الأول · الأعراض والمظاهر</p><div class="hl3"><div><b>ملاحظات على الدقة والتوثيق والسياق</b></div><div><b>صعوبات في رحلة البحث والتحقق</b></div><div><b>تفاوت ممارسات التحقق لدى المتابعين</b></div></div></article>
-    <span class="harw" aria-hidden="true">←</span>
-    <article class="hc" style="background:#F2F2EC;color:#0A0A09"><p class="htag">الآثار المحتملة</p><div class="hl3"><div><b>تأثر جودة المعرفة</b></div><div><b>تداول معلومات غير دقيقة</b></div><div><b>تراجع الثقة</b></div></div><p style="font-size:13px;color:#5E5E57">الأسهم تعبّر عن علاقات تفسيرية محتملة، وليست علاقات سببية مثبتة.</p></article>
-  </div></div></div>
+  <div class="ftree" role="group" aria-label="شجرة المشكلة الإعلامية">
+    <p class="ftlb">الآثار المحتملة</p>
+    <div class="ftr3"><div class="ftc">تأثر جودة المعرفة</div><div class="ftc">تداول معلومات غير دقيقة</div><div class="ftc">تراجع الثقة</div></div>
+    <span class="fta" aria-hidden="true"></span>
+    <p class="ftlb">المستوى الأول · الأعراض والمظاهر</p>
+    <div class="ftc ftw"><span>ملاحظات على الدقة والتوثيق والسياق</span><span>صعوبات في رحلة البحث والتحقق</span><span>تفاوت ممارسات التحقق لدى المتابعين</span></div>
+    <span class="fta" aria-hidden="true"></span>
+    <p class="ftlb">المستوى الثاني · المشكلة المركزية</p>
+    <div class="ftc ftcore">صعوبات التحقق والتوثيق وتوظيف المعلومات بدقة قبل النشر</div>
+    <span class="fta" aria-hidden="true"></span>
+    <div class="ftr3"><div class="ftc ftroot"><b>المعلومات</b>تضارب الروايات ومهارات التحقق</div><div class="ftc ftroot"><b>المصادر</b>الوصول للمصدر وتشتت المصادر</div><div class="ftc ftroot"><b>الوقت</b>ضيق الوقت وجهد التحقق</div></div>
+    <p class="ftlb">المستوى الثالث · العوامل المترابطة والأسباب المحتملة</p>
+    <p class="ftfoot">الأسهم تعبّر عن علاقات تفسيرية محتملة، وليست علاقات سببية مثبتة.</p>
+  </div>
   <h3 class="fsub"><small>07 — الأدلة والشواهد البحثية · نتائج الدراسة الاستكشافية</small>ماذا كشف لنا الاستبيان؟</h3>
   <div class="fdk">
     <div class="ftabs" role="group" aria-label="فئات المشاركين"><button type="button" data-tb="s1" aria-pressed="true">صنّاع المحتوى (73)</button><button type="button" data-tb="s2" aria-pressed="false">المهتمون (71)</button><button type="button" data-tb="s3" aria-pressed="false">المتابعون (105)</button></div>
@@ -613,9 +664,9 @@ h1,h2,h3,p{margin:0}
   <div class="fg3">
     <div class="fc"><h3>فحص في مرحلة ما قبل النشر</h3><p>تمكين صانع المحتوى في مرحلة ما قبل النشر، دون المساس باستقلاليته الإبداعية والتحريرية.</p></div>
     <div class="fc"><h3>ملاحظات مرتبطة بمصادرها</h3><p>لا تصدر ملاحظة إلا ومعها مقطع من قاعدة المعرفة ومصدره.</p></div>
-    <div class="fc"><h3>«يحتاج إلى مصدر»، لا «خاطئ»</h3><p>الذكاء الاصطناعي مساعد تحريري لصانع المحتوى، لا حَكَم على صحة محتواه.</p></div>
+    <div class="fc"><h3>«يحتاج إلى مصدر»، لا «خاطئ»</h3><p>الذكاء الاصطناعي أداة مساندة لصانع المحتوى في فحص المعلومات والتحقق منها، لا حَكَم على صحة محتواه.</p></div>
     <div class="fc"><h3>بطاقة أدرى</h3><p>مؤشر موثوقية بثلاثة مستويات وخمسة معايير: اتساق التسلسل التاريخي، موضوعية الطرح، وضوح الصياغة، دقة المعلومات، توثيق المعلومات.</p></div>
-    <div class="fc"><h3>رمز أدرى</h3><p>رمز رقمي يرافق المحتوى المنشور ويتيح للمتابع الاطلاع على نتائج فحصه ومستوى موثوقيته.</p></div>
+    <div class="fc"><h3>رمز أدرى<span class="fut">خدمة مستقبلية</span></h3><p>رمز رقمي يرافق المحتوى المنشور ويتيح للمتابع الاطلاع على نتائج فحصه ومستوى موثوقيته.</p></div>
     <div class="fc"><h3>من التاريخ السعودي نبدأ</h3><p>قاعدة معرفية تستند إلى مصادر موثوقة، تبدأ بالتاريخ السياسي للدولة السعودية الأولى.</p></div>
   </div>
   </div>
@@ -679,15 +730,20 @@ h1,h2,h3,p{margin:0}
     <tbody id="cal"></tbody>
   </table></div>
   <p class="fnote">خطة إطلاق إعلامي مقترحة · التجارب التطبيقية للفحص ضمن التاريخ السياسي للدولة السعودية الأولى.</p>
-  <h3 class="fsub"><small>نماذج المحتوى</small>تصاميم البوستات والموشن</h3>
-  <div class="fg4"><div class="fslot">بوست 1</div><div class="fslot">بوست 2</div><div class="fslot">بوست 3</div><div class="fslot">موشن</div></div>
+  <h3 class="fsub"><small>نماذج المحتوى</small>تصاميم المنشورات والموشن</h3>
+  <div class="fposts">
+    <figure><img src="assets/post1.jpg" alt="منشور: بين جمهور يستمتع بأسلوبك وجيل يستمد المعرفة من محتواك" loading="lazy"><figcaption>منشور 01</figcaption></figure>
+    <figure><img src="assets/post2.jpg" alt="منشور: أنت تبدع بالقصة، أدرى يساعدك على مراجعتها" loading="lazy"><figcaption>منشور 02</figcaption></figure>
+    <figure><img src="assets/post3.jpg" alt="منشور: لا توقف عن إبداعك، ابحث عن المعلومة ووثّق مصدرها" loading="lazy"><figcaption>منشور 03</figcaption></figure>
+    <figure><video src="assets/motion.mp4" poster="assets/motion.jpg" muted loop playsinline controls preload="metadata" aria-label="موشن أدرى"></video><figcaption>موشن</figcaption></figure>
+  </div>
   </div>
 </section>
 
 <section class="fsec" id="ai" aria-labelledby="aiH">
   <div class="wrap">
     <div class="frh"><p class="tag">المحتوى · الذكاء الاصطناعي</p><h2 class="z" id="aiH">توظيف <span class="hl">الذكاء الاصطناعي</span></h2></div>
-<div class="fdk"><h3>مساعد تحريري لصانع المحتوى، لا حَكَم على صحة محتواه.</h3><p>يعمل الذكاء الاصطناعي في أدرى مساعدًا تحريريًا لصانع المحتوى، لا حَكَمًا على صحة محتواه. يقرأ المحتوى، ويستخرج معلوماته التاريخية، ويطابقها بقاعدة معرفية موثقة، ثم يقدّم ملاحظات مرتبطة بمصادرها.</p>
+<div class="fdk"><h3>أداة مساندة لصانع المحتوى في فحص المعلومات والتحقق منها، لا حَكَم على صحة محتواه.</h3><p>يعمل الذكاء الاصطناعي في أدرى بوصفه أداة مساندة لصانع المحتوى في فحص المعلومات والتحقق منها، لا حَكَمًا على صحة محتواه. يقرأ المحتوى، ويستخرج معلوماته التاريخية، ويطابقها بقاعدة معرفية موثقة، ثم يقدّم ملاحظات مرتبطة بمصادرها.</p>
     <ul class="fck" style="margin-top:14px"><li>لا تصدر ملاحظة إلا ومعها مقطع من قاعدة المعرفة ومصدره.</li><li>ما لا يجد له مصدرًا يُصنَّف «يحتاج إلى مصدر»، لا «خاطئ».</li><li>القرار النهائي لصانع المحتوى؛ الملاحظات نصائح وليست إلزامًا.</li></ul></div>
   <h3 class="fsub"><small>مجالات توظيف الذكاء الاصطناعي</small></h3>
   <div class="fscr"><table class="ftbl">
@@ -699,7 +755,7 @@ h1,h2,h3,p{margin:0}
       <tr><td><b>المطابقة والتصنيف</b></td><td>يقارن كل معلومة بالمادة المسترجعة ويختار تصنيفها، ويحدد نوع الملاحظة والمراجع التي استند إليها.</td><td>نموذج لغوي مقيّد بالمادة المسترجعة فقط</td></tr>
       <tr><td><b>الصياغة المقترحة</b></td><td>يقترح صياغة أدق للمعلومة عند توفر سند لها، دون إضافة معلومات جديدة.</td><td>نموذج لغوي</td></tr>
       <tr><td><b>بطاقة أدرى</b></td><td>يقيّم المحتوى في المعايير الخمسة، ويُحسب مؤشر أدرى من تصنيفات المعلومات والمعايير.</td><td>نموذج لغوي + حساب ثابت داخل المنصة</td></tr>
-      <tr><td><b>اكسبلور أدرى</b></td><td>يعرض موضوعات الدولة السعودية الأولى من قاعدة المعرفة مرتبة حسب محاور التاريخ السياسي.</td><td>قاعدة المعرفة</td></tr>
+      <tr><td><b>اكسبلور أدرى<span class="fut">خدمة مستقبلية</span></b></td><td>يعرض موضوعات الدولة السعودية الأولى من قاعدة المعرفة مرتبة حسب محاور التاريخ السياسي.</td><td>قاعدة المعرفة</td></tr>
     </tbody>
   </table></div>
   <h3 class="fsub"><small>آلية الفحص</small>من المحتوى إلى بطاقة أدرى</h3>
@@ -744,7 +800,7 @@ h1,h2,h3,p{margin:0}
     <div class="fc"><span class="fk">09</span><h3>المساءلة والتصحيح</h3><p>إتاحة آلية للإبلاغ عن الأخطاء والاعتراض على نتائج الفحص، ومراجعة الملاحظات وتصحيح المعلومات وتحديث المصادر عند ثبوت الحاجة إلى ذلك.</p></div>
     <div class="fc"><span class="fk">10</span><h3>الامتثال للأنظمة السعودية</h3><p>مراعاة الأنظمة والتشريعات المنظمة للعمل الإعلامي والنشر الرقمي، واحترام الهوية الوطنية وحقوق الأفراد، واستيفاء المتطلبات النظامية اللازمة قبل التشغيل الفعلي.</p></div>
   </div>
-  <div class="fc" style="margin-top:16px;background:#F1F5D3;border-color:#DCE6A0"><span class="fk">المراجعة التحريرية الداخلية</span><p>يخضع المحتوى الذي تنتجه أدرى للنشر عبر منصاتها الرقمية واكسبلور أدرى للمراجعة البشرية قبل نشره، وفق السياسات التحريرية المعتمدة، بما يعزز دقته وموثوقيته ومسؤوليته الإعلامية.</p><p class="fnote">تخضع السياسات التحريرية لأدرى للمراجعة والتحديث وفق مراحل تطوير المشروع، ومتطلبات التشغيل، والأنظمة والتشريعات السارية في المملكة العربية السعودية.</p></div>
+  <div class="fc" style="margin-top:16px;background:#F1F5D3;border-color:#DCE6A0"><span class="fk">المراجعة التحريرية الداخلية</span><p>يخضع المحتوى الذي تنتجه أدرى للنشر عبر منصاتها الرقمية واكسبلور أدرى<span class="fut">خدمة مستقبلية</span> للمراجعة البشرية قبل نشره، وفق السياسات التحريرية المعتمدة، بما يعزز دقته وموثوقيته ومسؤوليته الإعلامية.</p><p class="fnote">تخضع السياسات التحريرية لأدرى للمراجعة والتحديث وفق مراحل تطوير المشروع، ومتطلبات التشغيل، والأنظمة والتشريعات السارية في المملكة العربية السعودية.</p></div>
 
   <h3 class="fsub"><small>التشريعات المنظمة للنشر</small>موثوقية معرفية ومسؤولية إعلامية</h3>
   <p class="fmut" style="margin-bottom:16px">تستند أدرى في تطوير خدماتها وممارساتها الإعلامية إلى التوجهات الوطنية والمرجعيات التنظيمية في المملكة العربية السعودية، بما يعزز موثوقية المحتوى ويدعم صناعة إعلامية مسؤولة ومستدامة.</p>
@@ -788,9 +844,9 @@ h1,h2,h3,p{margin:0}
     <div class="fpane" id="k2">
       <p>نطاق الإطلاق المخطط: المحتوى التاريخي السعودي. يهدف هذا المسار إلى قياس كفاءة خدمات أدرى الرقمية، ومدى تبنّي المستفيدين لها واستمرارية استخدامها، وتجربة صنّاع المحتوى ومتلقيه، وتطوّر موثوقية المحتوى التاريخي المنشور.</p>
       <p class="ft" style="margin-top:20px">01 — تبنّي الخدمات الرقمية · مستهدفات أول ستة أشهر من الإطلاق</p>
-      <div class="fg3"><div class="fbox"><p class="fnum">300</p><b>المستخدمون المستهدفون</b><p class="fsm">صنّاع المحتوى والمهتمون بصناعته</p></div><div class="fbox"><p class="fnum">50</p><b>الاستقطاب الشهري</b><p class="fsm">متوسط المستخدمين الجدد شهريًا</p></div><div class="fbox"><p class="fnum">40%</p><b>معدل الاستخدام المتكرر</b><p class="fsm">العودة لاستخدام فحص أدرى خلال 30 يومًا</p></div><div class="fbox"><p class="fnum">900</p><b>عمليات فحص أدرى</b><p class="fsm">عملية فحص مكتملة</p></div><div class="fbox"><p class="fnum">500</p><b>التفاعل مع رمز أدرى</b><p class="fsm">زائر فريد لنتائج الفحص</p></div><div class="fbox"><p class="fnum">30%</p><b>الاطلاع على المصادر</b><p class="fsm">من زوار نتائج الفحص عبر رمز أدرى</p></div><div class="fbox"><p class="fnum">150</p><b>استخدام مستكشف أدرى</b><p class="fsm">مستخدم فريد للخدمة</p></div></div>
+      <div class="fg3"><div class="fbox"><p class="fnum">300</p><b>المستخدمون المستهدفون</b><p class="fsm">صنّاع المحتوى والمهتمون بصناعته</p></div><div class="fbox"><p class="fnum">50</p><b>الاستقطاب الشهري</b><p class="fsm">متوسط المستخدمين الجدد شهريًا</p></div><div class="fbox"><p class="fnum">40%</p><b>معدل الاستخدام المتكرر</b><p class="fsm">العودة لاستخدام فحص أدرى خلال 30 يومًا</p></div><div class="fbox"><p class="fnum">900</p><b>عمليات فحص أدرى</b><p class="fsm">عملية فحص مكتملة</p></div><div class="fbox"><p class="fnum">500</p><b>التفاعل مع رمز أدرى<span class="fut">خدمة مستقبلية</span></b><p class="fsm">زائر فريد لنتائج الفحص</p></div><div class="fbox"><p class="fnum">30%</p><b>الاطلاع على المصادر</b><p class="fsm">من زوار نتائج الفحص عبر رمز أدرى<span class="fut">خدمة مستقبلية</span></p></div><div class="fbox"><p class="fnum">150</p><b>استخدام مستكشف أدرى<span class="fut">خدمة مستقبلية</span></b><p class="fsm">مستخدم فريد للخدمة</p></div></div>
       <div class="fg2" style="margin-top:14px"><div class="fbox"><p class="ft">02 — جودة الخدمات الرقمية</p><p class="fsm">استمرارية تقييم جودة مخرجات الذكاء الاصطناعي وكفاءة الفحص المعرفي بالتوازي مع توسع قاعدة المعرفة التاريخية — تقييم مستمر:</p><ul class="fck" style="margin-top:10px"><li>دقة الملاحظات الإرشادية</li><li>كفاءة اكتشاف الملاحظات</li><li>جودة الاستناد إلى المصادر</li><li>زمن إنجاز الفحص</li></ul></div>
-        <div class="fbox"><p class="ft">03 — تجربة المستفيدين</p><div class="fg2"><div><p class="fnum">85%</p><b>سهولة الاستخدام</b><p class="fsm">إتمام مهام الاستخدام دون مساعدة</p></div><div><p class="fnum">85%</p><b>وضوح الملاحظات الإرشادية</b><p class="fsm">فهم الملاحظات بصورة صحيحة</p></div><div><p class="fnum">4/5</p><b>رضا صنّاع المحتوى</b><p class="fsm">متوسط تقييم خدمات أدرى</p></div><div><p class="fnum">4/5</p><b>رضا متلقي المحتوى</b><p class="fsm">تجربة استخدام رمز أدرى</p></div></div></div></div>
+        <div class="fbox"><p class="ft">03 — تجربة المستفيدين</p><div class="fg2"><div><p class="fnum">85%</p><b>سهولة الاستخدام</b><p class="fsm">إتمام مهام الاستخدام دون مساعدة</p></div><div><p class="fnum">85%</p><b>وضوح الملاحظات الإرشادية</b><p class="fsm">فهم الملاحظات بصورة صحيحة</p></div><div><p class="fnum">4/5</p><b>رضا صنّاع المحتوى</b><p class="fsm">متوسط تقييم خدمات أدرى</p></div><div><p class="fnum">4/5</p><b>رضا متلقي المحتوى</b><p class="fsm">تجربة استخدام رمز أدرى<span class="fut">خدمة مستقبلية</span></p></div></div></div></div>
       <div class="fg2" style="margin-top:14px"><div class="fbox"><p class="ft">04 — مسار النمو المستهدف</p><p class="fnum">300 مستخدم</p><p class="fsm">النمو التراكمي المستهدف خلال أول ستة أشهر</p>
         <svg viewBox="0 0 320 170" style="width:100%;margin-top:10px" role="img" aria-label="نمو من 50 إلى 300 مستخدم خلال ستة أشهر"><g stroke="#2E3329" stroke-dasharray="3 4"><line x1="30" y1="20" x2="310" y2="20"/><line x1="30" y1="65" x2="310" y2="65"/><line x1="30" y1="110" x2="310" y2="110"/></g><polygon points="40,133 92,124 144,110 196,87 248,65 300,20 300,150 40,150" fill="#DFF15D" opacity=".08"/><polyline points="40,133 92,124 144,110 196,87 248,65 300,20" fill="none" stroke="#DFF15D" stroke-width="2.5"/><g fill="#DFF15D" font-size="11" font-family="IBM Plex Mono" text-anchor="middle"><circle cx="40" cy="133" r="4"/><circle cx="92" cy="124" r="4"/><circle cx="144" cy="110" r="4"/><circle cx="196" cy="87" r="4"/><circle cx="248" cy="65" r="4"/><circle cx="300" cy="20" r="4"/><text x="40" y="123">50</text><text x="92" y="114">100</text><text x="144" y="100">150</text><text x="196" y="77">200</text><text x="248" y="55">250</text><text x="290" y="14">300</text></g><g fill="#8C8F85" font-size="10" text-anchor="middle"><text x="40" y="166">شهر 1</text><text x="92" y="166">شهر 2</text><text x="144" y="166">شهر 3</text><text x="196" y="166">شهر 4</text><text x="248" y="166">شهر 5</text><text x="300" y="166">شهر 6</text></g></svg>
         <p class="fsm">مسار نمو تخطيطي، بافتراض استقطاب 50 مستخدمًا جديدًا شهريًا.</p></div>
@@ -799,7 +855,7 @@ h1,h2,h3,p{margin:0}
           <p class="ft" style="margin-top:14px">مستهدفات التحسن خلال السنة الأولى</p><p><b class="fnum" style="font-size:28px">20%</b> الانخفاض النسبي المستهدف في نسبة المحتوى الذي لا يُظهر مصادره، مقارنة بخط الأساس.</p><p style="margin-top:6px"><b class="fnum" style="font-size:28px">15%</b> الانخفاض النسبي المستهدف في متوسط الملاحظات الإرشادية لكل مادة مرصودة، مقارنة بخط الأساس.</p></div></div>
       <div class="fg2" style="margin-top:14px"><div class="fbox"><p class="ft">منصات الرصد</p><div class="fg3"><div><b>تيك توك</b><p class="fsm">40 مادة</p></div><div><b>يوتيوب</b><p class="fsm">40 مادة</p></div><div><b>إنستغرام</b><p class="fsm">40 مادة</p></div></div><p class="fsm" style="margin-top:8px">نطاق دراسة الأثر الأولى: التاريخ السياسي للدولة السعودية الأولى.</p>
         <p class="ft" style="margin-top:16px">مراحل قياس الأثر الإعلامي</p><div class="ftl"><div><p class="ft">قبل الإطلاق</p><b>خط الأساس</b><p class="fsm">دراسة واقع موثوقية المحتوى التاريخي المنشور.</p></div><div><p class="ft">الشهر الثالث</p><b>القياس الأول</b><p class="fsm">قياس التغير الأولي في مستوى الموثوقية.</p></div><div><p class="ft">الشهر السادس</p><b>القياس الثاني</b><p class="fsm">دراسة تطور الدقة والتوثيق والموثوقية.</p></div><div><p class="ft">الشهر التاسع</p><b>القياس الثالث</b><p class="fsm">دراسة اتجاه التغير في جودة المحتوى التاريخي.</p></div><div><p class="ft">الشهر الثاني عشر</p><b>التقييم السنوي</b><p class="fsm">تقييم تطوّر موثوقية المحتوى خلال السنة الأولى. تُدرس نتائج الرصد بالتكامل مع مؤشرات تبنّي خدمات أدرى واستبيانات المستفيدين، لتقييم مدى إسهام المنصة في تعزيز موثوقية المحتوى وتطوير ممارسات التحقق والتوثيق.</p></div></div></div>
-        <div class="fbox"><p class="ft">06 — آليات القياس</p><ul class="fck" style="margin-top:8px"><li><b>التقييم التقني والمعرفي:</b> تقييم جودة مخرجات الذكاء الاصطناعي بالاستناد إلى المصادر والمراجع الموثوقة.</li><li><b>التحليلات الرقمية:</b> قياس استخدام الخدمات والنمو والاستخدام المتكرر والتفاعل مع رمز أدرى.</li><li><b>اختبارات تجربة المستخدم:</b> قياس سهولة الاستخدام ووضوح المخرجات.</li><li><b>استبيانات المستفيدين:</b> قياس الرضا والاستفادة من خدمات أدرى.</li><li><b>الرصد والتحليل الإعلامي الدوري:</b> دراسة تطوّر موثوقية عينات المحتوى المنشور والمتاح للعامة، دون تتبع حسابات مستخدمي أدرى.</li></ul></div></div>
+        <div class="fbox"><p class="ft">06 — آليات القياس</p><ul class="fck" style="margin-top:8px"><li><b>التقييم التقني والمعرفي:</b> تقييم جودة مخرجات الذكاء الاصطناعي بالاستناد إلى المصادر والمراجع الموثوقة.</li><li><b>التحليلات الرقمية:</b> قياس استخدام الخدمات والنمو والاستخدام المتكرر والتفاعل مع رمز أدرى<span class="fut">خدمة مستقبلية</span>.</li><li><b>اختبارات تجربة المستخدم:</b> قياس سهولة الاستخدام ووضوح المخرجات.</li><li><b>استبيانات المستفيدين:</b> قياس الرضا والاستفادة من خدمات أدرى.</li><li><b>الرصد والتحليل الإعلامي الدوري:</b> دراسة تطوّر موثوقية عينات المحتوى المنشور والمتاح للعامة، دون تتبع حسابات مستخدمي أدرى.</li></ul></div></div>
     </div>
   </div>
   <p class="fnote">جميع المستهدفات الرقمية المعروضة مستهدفات تخطيطية مقترحة، وليست نتائج أداء محققة، وتخضع للمراجعة والتحديث وفق نتائج الاختبارات وبيانات التشغيل الفعلي.</p>
@@ -850,9 +906,9 @@ h1,h2,h3,p{margin:0}
     <div class="frh"><p class="tag">التصميم · النموذج الأولي</p><h2 class="z" id="prototypeH">النموذج <span class="hl">الأولي</span></h2></div>
 <p class="flead">نموذج أولي يختبر فحص المحتوى المتعلق بالتاريخ السياسي للدولة السعودية الأولى في مرحلة ما قبل النشر.</p>
   <div class="fg3" style="margin-top:20px">
-    <a class="fdk" href="check.html" style="display:block"><img src="assets/lens.png" alt="" class="ficon"><h3 style="margin-top:14px">فحص أدرى</h3><p>فحص أدرى: الرفع، التفريغ، مراجعة النص، المطابقة، ثم بطاقة أدرى ورمز أدرى.</p><span class="fbtn lime" style="margin-top:16px">جرّب ←</span></a>
-    <a class="fdk" href="platform.html#explore" style="display:block"><img src="assets/map.png" alt="" class="ficon"><h3 style="margin-top:14px">اكسبلور أدرى</h3><p>موضوعات الدولة السعودية الأولى حسب محاور التاريخ السياسي، مع مصادرها.</p><span class="fbtn lime" style="margin-top:16px">جرّب ←</span></a>
-    <a class="fdk" href="verify.html" style="display:block"><img src="assets/check.png" alt="" class="ficon"><h3 style="margin-top:14px">رمز أدرى</h3><p>رمز أدرى: يكتب المتابع الرمز ويطّلع على نتيجة فحص المحتوى ومستوى موثوقيته.</p><span class="fbtn lime" style="margin-top:16px">جرّب ←</span></a>
+    <a class="fdk" href="check.html" style="display:block"><img src="assets/lens.png" alt="" class="ficon"><h3 style="margin-top:14px">فحص أدرى</h3><p>فحص أدرى: الرفع، التفريغ، مراجعة النص، المطابقة، ثم بطاقة أدرى ورمز أدرى<span class="fut">خدمة مستقبلية</span>.</p><span class="fbtn lime" style="margin-top:16px">جرّب ←</span></a>
+    <div class="fdk locked" style="display:block;opacity:.7"><img src="assets/map.png" alt="" class="ficon"><h3 style="margin-top:14px">اكسبلور أدرى<span class="fut">خدمة مستقبلية</span></h3><p>موضوعات الدولة السعودية الأولى حسب محاور التاريخ السياسي، مع مصادرها.</p><span class="fbtn" style="margin-top:16px;opacity:.7">خدمة مستقبلية</span></div>
+    <div class="fdk locked" style="display:block;opacity:.7"><img src="assets/check.png" alt="" class="ficon"><h3 style="margin-top:14px">رمز أدرى<span class="fut">خدمة مستقبلية</span></h3><p>رمز أدرى<span class="fut">خدمة مستقبلية</span>: يكتب المتابع الرمز ويطّلع على نتيجة فحص المحتوى ومستوى موثوقيته.</p><span class="fbtn" style="margin-top:16px;opacity:.7">خدمة مستقبلية</span></div>
   </div>
   <a href="#top" class="fc" style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap"><span><span class="fk">الصفحة الرئيسية</span><b class="z" style="font-size:24px">العودة لأعلى الصفحة</b></span><span class="fbtn">افتح ←</span></a>
   </div>
@@ -891,7 +947,7 @@ h1,h2,h3,p{margin:0}
     <div class="fc"><h3>إدارة المعرفة</h3><p>بناء قاعدة المعرفة وتوثيق مصادرها وإثراؤها وتحديثها.</p></div>
     <div class="fc"><h3>التقنية والذكاء الاصطناعي</h3><p>تشغيل أدوات الفحص والتحليل وتطوير قدراتها ومخرجاتها.</p></div>
     <div class="fc"><h3>تمكين صنّاع المحتوى والمهتمين بصناعته</h3><p>الفحص والإرشاد قبل النشر، وإثراء الفرص المعرفية والإبداعية عبر خدمات أدرى.</p></div>
-    <div class="fc"><h3>تمكين المتلقي</h3><p>إتاحة الاطلاع على نتائج الفحص عبر رمز أدرى، بما يعزز الشفافية.</p></div>
+    <div class="fc"><h3>تمكين المتلقي</h3><p>إتاحة الاطلاع على نتائج الفحص عبر رمز أدرى<span class="fut">خدمة مستقبلية</span>، بما يعزز الشفافية.</p></div>
   </div>
   <div class="fdk" style="margin-top:14px"><b style="color:var(--lime)">ضمان الجودة والتحسين المستمر</b></div>
   <h3 class="fsub"><small>الهيكل التشغيلي المستهدف</small>أدوار متكاملة وتشغيل مرن</h3>
@@ -931,8 +987,8 @@ h1,h2,h3,p{margin:0}
   <p class="fmut" style="margin-bottom:16px">تتطلع أدرى إلى بناء منظومة إعلامية رقمية متكاملة، تعزز موثوقية المحتوى السعودي، وتمكّن صنّاع المحتوى من قيادة التوجهات الإعلامية بمسؤولية وموثوقية، وتواكب التحولات المعرفية والمجتمعية.</p>
   <div class="fg2">
     <div class="fc"><span class="fk">01</span><h3>التوسع المعرفي</h3><p>التوسع التدريجي في نطاق المعرفة، انطلاقًا من التاريخ السياسي للدولة السعودية الأولى، واستكمالًا لمجالات التاريخ السعودي، وصولًا إلى المجالات الثقافية والاجتماعية والعلمية والرياضية وغيرها، بالاستناد إلى المصادر الموثوقة والمعارف المتخصصة.</p></div>
-    <div class="fc"><span class="fk">02 · Adra Explorer</span><h3>تطوير مستكشف أدرى</h3><p>تأسيس فريق بحثي متخصص في دراسة التحولات المجتمعية، وتحليل اتجاهات المجتمع وسلوكه المعرفي، ورصد الفجوات المعرفية، واستشراف التوجهات المستقبلية.</p><p style="margin-top:8px">توظيف مخرجات هذه الدراسات في بناء موضوعات ورسائل إعلامية استباقية وموثوقة، تمكّن صنّاع المحتوى من قيادة التوجهات بدلًا من الاكتفاء بمواكبتها، وتسهم في تعزيز الوعي والتوازن المجتمعي من خلال توظيف قوة التأثير الإعلامي بمسؤولية.</p></div>
-    <div class="fc"><span class="fk">03</span><h3>تطوير رمز أدرى وتوسيع نطاق استخدامه</h3><p>تطوير الإمكانات التقنية لرمز أدرى، وتوسيع نطاق استخدامه عبر المنصات الإعلامية الرقمية، وتعزيز تجربة المتابع في الوصول إلى نتائج فحص المحتوى ومستوى موثوقيته والمصادر الداعمة له؛ بما يسهم في ترسيخ ثقافة الموثوقية وتعزيز الشفافية بين صانع المحتوى والمتابع.</p></div>
+    <div class="fc"><span class="fk">02 · Adra Explorer</span><h3>تطوير مستكشف أدرى<span class="fut">خدمة مستقبلية</span></h3><p>تأسيس فريق بحثي متخصص في دراسة التحولات المجتمعية، وتحليل اتجاهات المجتمع وسلوكه المعرفي، ورصد الفجوات المعرفية، واستشراف التوجهات المستقبلية.</p><p style="margin-top:8px">توظيف مخرجات هذه الدراسات في بناء موضوعات ورسائل إعلامية استباقية وموثوقة، تمكّن صنّاع المحتوى من قيادة التوجهات بدلًا من الاكتفاء بمواكبتها، وتسهم في تعزيز الوعي والتوازن المجتمعي من خلال توظيف قوة التأثير الإعلامي بمسؤولية.</p></div>
+    <div class="fc"><span class="fk">03</span><h3>تطوير رمز أدرى<span class="fut">خدمة مستقبلية</span> وتوسيع نطاق استخدامه</h3><p>تطوير الإمكانات التقنية لرمز أدرى<span class="fut">خدمة مستقبلية</span>، وتوسيع نطاق استخدامه عبر المنصات الإعلامية الرقمية، وتعزيز تجربة المتابع في الوصول إلى نتائج فحص المحتوى ومستوى موثوقيته والمصادر الداعمة له؛ بما يسهم في ترسيخ ثقافة الموثوقية وتعزيز الشفافية بين صانع المحتوى والمتابع.</p></div>
     <div class="fc"><span class="fk">04</span><h3>التطوير التقني والذكاء الاصطناعي</h3><p>تطوير قدرات الذكاء الاصطناعي في تحليل المحتوى وفهم السياقات واللهجات المحلية، وتحسين دقة مخرجات الفحص، وتعزيز قدرات تحليل أشكال المحتوى المختلفة، بما يشمل المحتوى النصي والمرئي والمسموع.</p></div>
     <div class="fc"><span class="fk">05</span><h3>التكامل مع المنظومة الإعلامية والمعرفية</h3><p>توسيع نطاق التكامل مع المؤسسات الإعلامية والجهات المعرفية والبحثية، بما يدعم استدامة خدمات أدرى، ويعزز موثوقية المحتوى السعودي ومسؤولية التأثير في البيئة الإعلامية الرقمية.</p></div>
     <div class="fdk"><p class="ft">تطوير تدريجي ومستدام</p><p>تُنفَّذ مسارات التطوير المستقبلية وفق نتائج اختبار النموذج الأولي، ومستوى جاهزية المنصة، والموارد والشراكات المتاحة.</p></div>
@@ -1040,7 +1096,7 @@ function scenes() {
 }
 addEventListener('scroll', scenes, { passive: true }); addEventListener('resize', scenes); scenes();
 /* ظهور تدريجي للبطاقات */
-const RV = [...document.querySelectorAll('#file .fc, #file .fdk, #file .fbar, #file .fsw, #file .fflow > div, #file .fsteps > div, #file .fscr, #file .fslot')];
+const RV = [...document.querySelectorAll('#file .fc, #file .fdk, #file .fbar, #file .fnt, #file .fnparts, #file .ftc, #file .ftree > p, #file .fposts figure, #file .fsw, #file .fflow > div, #file .fsteps > div, #file .fscr, #file .fslot')];
 RV.forEach(el => el.classList.add('rv'));
 /* عدّاد للأرقام الكبيرة */
 const NUMS = [...document.querySelectorAll('#file .fnum')].filter(el => /^\s*[\d,.]+/.test(el.textContent) && !/[\/–]/.test(el.textContent) && !el.closest('[data-scene]'));
