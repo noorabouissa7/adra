@@ -118,8 +118,8 @@ textarea.input{padding:14px 16px;min-height:200px;resize:vertical;line-height:1.
           <p class="z" style="font-size:28px;margin-top:12px" id="dropT">اسحب الملف هنا</p>
           <p style="color:var(--soft)" id="dropS">أو اختر من جهازك</p>
           <span class="btn ghost" style="margin-top:14px">اختر ملفًا</span>
-          <p style="color:var(--soft);font-size:14px;margin-top:10px">فيديو أو صوت (حتى 10 دقائق)، أو ملف نص المقطع</p>
-          <input type="file" id="file" accept="video/*,audio/*,.mp4,.mov,.m4a,.mp3,.txt,.srt,.vtt,text/plain" hidden>
+          <p style="color:var(--soft);font-size:14px;margin-top:10px">فيديو أو صوت (حتى 10 دقائق)، أو صورة منشور، أو ملف نص المقطع</p>
+          <input type="file" id="file" accept="video/*,audio/*,image/*,.mp4,.mov,.m4a,.mp3,.jpg,.jpeg,.png,.webp,.heic,.txt,.srt,.vtt,text/plain" hidden>
         </label>
       </div>
       <label for="srcs" style="display:block;margin-top:22px;font-weight:800">المصادر التي اعتمدت عليها <span style="color:var(--soft);font-weight:500">(اختياري)</span></label>
@@ -228,11 +228,12 @@ Promise.resolve([]).then(d => {
   $('#exs').innerHTML = d.map((e, i) => `<button type="button" class="ex" data-i="${i}" aria-pressed="false"><span class="pl" style="background:${e.platform === 'youtube' ? '#C4302B' : '#0A0A09'}">${e.platform === 'youtube' ? 'YT' : 'TT'}</span><span><b>${esc(e.name)}</b><small>${esc(e.text.slice(0, 90))}…</small></span></button>`).join('');
 });
 $('#exs').addEventListener('click', e => { const b = e.target.closest('.ex'); if (!b) return; pickedEx = +b.dataset.i; $$('.ex').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-const drop = $('#drop'), file = $('#file'); let fileText = '', mediaFile = null;
+const drop = $('#drop'), file = $('#file'); let fileText = '', mediaFile = null, imageFile = null;
 async function takeFile(f) {
-  if (!f) return; $('#dropT').textContent = f.name; fileText = ''; mediaFile = null;
+  if (!f) return; $('#dropT').textContent = f.name; fileText = ''; mediaFile = null; imageFile = null;
   if (/\.(txt|srt|vtt)$/i.test(f.name) || f.type.startsWith('text')) { fileText = (await f.text()).replace(/^\d+\s*$/gm, '').replace(/\d\d:\d\d:\d\d[,.]\d+ --> .*$/gm, ''); $('#dropS').textContent = fileText.length + ' حرف'; }
   else if (/^(video|audio)\//.test(f.type) || /\.(mp4|mov|m4a|mp3|wav|webm)$/i.test(f.name)) { mediaFile = f; $('#dropS').textContent = inClaude ? 'رفع الفيديو يشتغل في نسخة الموقع المنشورة. هنا الصق نص المقطع.' : (f.size / 1048576).toFixed(1) + ' ميجابايت · أدرى بتفرّغ الصوت وتفحصه'; }
+  else if (/^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|gif)$/i.test(f.name)) { imageFile = f; $('#dropS').textContent = inClaude ? 'رفع الصور يشتغل في نسخة الموقع المنشورة. هنا الصق نص المنشور.' : 'صورة · أدرى بتقرأ النص المكتوب فيها وتفحصه'; }
   else $('#dropS').textContent = 'نوع الملف غير مدعوم.';
 }
 /* تفريغ الفيديو: نستخرج الصوت في المتصفح، ونقسمه دقائق، ونرسل كل دقيقة للتفريغ */
@@ -277,6 +278,26 @@ async function transcribe(f) {
     text += ' ' + t.trim();
   }
   return { text: text.trim(), cut: buf.length > n, err: anyErr };
+}
+/* الصور: نصغّرها في المتصفح (أقصى ضلع 1600) ثم نرسلها لقراءة النص المكتوب فيها */
+async function readImage(f) {
+  let bmp; try { bmp = await createImageBitmap(f); } catch (e) { const u = URL.createObjectURL(f); bmp = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no({ code: 'img' }); i.src = u; }); }
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .88));
+  let last = null;
+  for (let tryN = 0; tryN < 3; tryN++) {
+    if (tryN) await new Promise(z => setTimeout(z, 1500 * tryN));
+    const fd = new FormData(); fd.append('image', blob, 'image.jpg');
+    const r = await fetch('api/transcribe', { method: 'POST', body: fd }).catch(() => null);
+    if (!r) { last = { code: 'offline' }; continue; }
+    if ([404, 405, 501].includes(r.status)) throw { code: 'no_stt' };
+    if (!r.ok) { last = { code: r.status === 429 ? 'rate_limited' : 'server' }; continue; }
+    const t = await r.text();
+    if (t.includes('\u0000ERR')) { last = { code: 'img', detail: t.split('ERR')[1] }; continue; }
+    return t.trim();
+  }
+  throw last;
 }
 file.addEventListener('change', () => takeFile(file.files[0]));
 ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
@@ -350,7 +371,13 @@ $('#f1').addEventListener('submit', async e => {
     catch (er) { busy(false); if (er.code !== 'no_stt') document.querySelector('.tabs2 [data-p="pTxt"]').click(); $('#err1').textContent = er.code === 'decode' ? 'ما قدرنا نقرأ صوت هذا الملف. جرّب ملف mp4 أو m4a.' : er.code === 'empty' || er.code === 'silent' ? 'ما قدرنا نطلّع كلامًا من صوت المقطع (' + er.code + (er.detail ? ': ' + er.detail : '') + '). الصق نص المقطع في «الصق النص».' : er.code === 'stt' ? 'تعذّر تفريغ الصوت (' + (er.detail || '') + '). جرّب مرة ثانية أو الصق نص المقطع.' : er.code === 'no_stt' ? 'تفريغ الفيديو غير مفعّل في هذه النسخة من الموقع.' : errMsg(er); return; }
   }
   else if (mediaFile) { $('#err1').textContent = 'رفع الفيديو يشتغل في نسخة الموقع المنشورة. هنا الصق نص المقطع.'; return; }
-  else { if (fileText.length < 40) { $('#err1').textContent = 'ارفع فيديو أو ملف نص المقطع.'; return; } source = { title: $('#dropT').textContent, text: fileText, url: '' }; }
+  else if (imageFile && !inClaude) {
+    busy(true, 'أدرى تقرأ النص المكتوب في الصورة…');
+    try { const t = await readImage(imageFile); if (t.length < 15) throw { code: 'empty' }; source = { title: imageFile.name.replace(/\.[^.]+$/, ''), text: t, url: '' }; }
+    catch (er) { busy(false); $('#err1').textContent = er.code === 'empty' ? 'ما لقينا نصًا كافيًا في الصورة. الصق نص المنشور في «الصق النص».' : er.code === 'img' ? 'تعذّرت قراءة الصورة (' + (er.detail || '') + '). جرّب مرة ثانية أو الصق النص.' : er.code === 'no_stt' ? 'قراءة الصور غير مفعّلة في هذه النسخة من الموقع.' : errMsg(er); return; }
+  }
+  else if (imageFile) { $('#err1').textContent = 'رفع الصور يشتغل في نسخة الموقع المنشورة. هنا الصق نص المنشور.'; return; }
+  else { if (fileText.length < 40) { $('#err1').textContent = 'ارفع فيديو أو صورة أو ملف نص المقطع.'; return; } source = { title: $('#dropT').textContent, text: fileText, url: '' }; }
   const text = source.text.slice(0, 14000);
   busy(true, 'أدرى تقرأ محتواك وتستخرج المعلومات التاريخية…');
   try {
