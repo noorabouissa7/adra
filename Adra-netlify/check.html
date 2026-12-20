@@ -292,7 +292,7 @@ async function readImage(f) {
     const r = await fetch('api/transcribe', { method: 'POST', body: fd }).catch(() => null);
     if (!r) { last = { code: 'offline' }; continue; }
     if ([404, 405, 501].includes(r.status)) throw { code: 'no_stt' };
-    if (!r.ok) { last = { code: r.status === 429 ? 'rate_limited' : 'server' }; continue; }
+    if (!r.ok) { last = { code: r.status === 429 ? 'rate_limited' : 'server', detail: 'قراءة الصورة HTTP ' + r.status }; continue; }
     const t = await r.text();
     if (t.includes('\u0000ERR')) { last = { code: 'img', detail: t.split('ERR')[1] }; continue; }
     return t.trim();
@@ -388,7 +388,14 @@ $('#f1').addEventListener('submit', async e => {
     $('#sCount').textContent = sentences.length + ' جملة';
     $('#sents').innerHTML = sentences.map((s, i) => `<div class="sent"><input type="checkbox" id="c${i}" checked aria-label="الجملة ${i + 1}"><p id="p${i}">${esc(s)}</p><button class="pen" type="button" data-p="${i}" aria-label="عدّل الجملة ${i + 1}">✎</button></div>`).join('');
     go(2);
-  } catch (er) { $('#err1').textContent = errMsg(er); }
+  } catch (er) {
+    if (er && er.message === 'none') {
+      busy(false);
+      // ما فيه معلومات تاريخية: نعرض النص اللي قرأته أدرى ونحطه في «الصق النص» للتعديل
+      $('#txt').value = source.text; document.querySelector('.tabs2 [data-p="pTxt"]').click();
+      $('#err1').textContent = 'ما لقينا في هذا المحتوى معلومات تاريخية عن الدولة السعودية الأولى نقدر نفحصها. حطّينا النص اللي قرأته أدرى في «الصق النص»، تقدر تعدّله أو تضيف له وتفحص مرة ثانية.';
+    } else $('#err1').textContent = errMsg(er);
+  }
   busy(false);
 });
 $('#sents').addEventListener('click', e => { const b = e.target.closest('.pen'); if (!b) return; const p = $('#p' + b.dataset.p); const on = p.isContentEditable; p.contentEditable = !on; if (!on) { p.focus(); b.textContent = '✓'; } else b.textContent = '✎'; });
